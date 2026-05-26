@@ -65,7 +65,7 @@ export default function ChatWidget() {
     setStreaming("");
 
     try {
-      const response = await fetch("/api/chat", {
+      const response = await fetch("https://chinamotor-chat.chinamotor-org.workers.dev", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
