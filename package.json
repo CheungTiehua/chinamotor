@@ -6,6 +6,7 @@
     "dev": "next dev -p 4080",
     "prebuild": "node scripts/build-kb.js",
     "build": "next build",
+    "cf-build": "npm run build && npx opennextjs-cloudflare",
     "start": "next start",
     "lint": "next lint"
   },
@@ -16,7 +17,7 @@
     "react-dom": "^19.2.6"
   },
   "devDependencies": {
-    "@cloudflare/next-on-pages": "^1.13.16",
+    "@opennextjs/cloudflare": "^1.19.11",
     "@types/node": "^20",
     "@types/react": "^19.2.15",
     "@types/react-dom": "^19.2.3",
