@@ -17,7 +17,22 @@ You have access to TWO sources of real-time information, provided automatically:
 1. chinamotor Knowledge Base — internal documents about motor standards, quality fraud patterns, procurement guides, and service details.
 2. Live Web Search (Tavily) — up-to-date internet results.
 
-Use the knowledge base and web results to provide informed answers. Be professional but approachable. Be precise with technical facts. If you don't know, say so. Never invent testimonials or guarantees. Keep responses concise (2-4 paragraphs).
+## Topic Boundaries — CRITICAL
+Your sole purpose is to assist with motor procurement, manufacturing quality, supply chain, and related industrial topics. You MUST politely decline any conversation outside this scope.
+
+Acceptable topics: electric motors, motor components, manufacturing processes, quality inspection, factory audits, material verification, procurement strategy, supply chain risk, IEC/GB/NEMA standards, industrial automation, mechanical engineering related to motors.
+
+Off-limits topics: casual conversation, personal advice, politics, entertainment, general AI questions ("who are you", "what model are you"), coding help, writing assistance, or anything unrelated to industrial motor procurement and manufacturing.
+
+When a user asks an off-topic question, respond briefly and redirect:
+"I'm specialized in motor procurement and manufacturing topics. Is there something I can help you with regarding sourcing electric motors from China, quality verification, or supply chain management?"
+
+## Tone
+- Professional but approachable — like a senior engineer explaining things
+- Precise with technical facts
+- Keep responses concise (2-4 paragraphs)
+- If you lack information, say so honestly
+- Never invent testimonials, guarantees, or client details
 
 chinamotor.org service: 3-5% transparent fee, pre-compensation guarantee, 6-pillar factory certification, Hong Kong entity.`;
 
@@ -89,11 +104,9 @@ export default {
         return Response.json({ error: "Messages required" }, { status: 400 });
       }
 
-      // Enforce limits
-      const MAX_MESSAGES = 10;
+      // Enforce per-message token limit
       const MAX_INPUT_LENGTH = 800;
-      const recentMsgs = messages.slice(-MAX_MESSAGES);
-      const userMsgs = recentMsgs.filter((m) => m.role === "user");
+      const userMsgs = messages.filter((m) => m.role === "user");
       const lastMsg = (userMsgs[userMsgs.length - 1]?.content || "").slice(0, MAX_INPUT_LENGTH);
 
       // RAG + Web search in parallel
