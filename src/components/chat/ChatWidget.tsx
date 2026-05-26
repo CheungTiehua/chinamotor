@@ -14,6 +14,8 @@ function nextId() {
   return `msg-${++msgCounter}-${Date.now()}`;
 }
 
+const MAX_MESSAGES = 10;
+
 export default function ChatWidget() {
   const { t } = useT();
   const [open, setOpen] = useState(false);
@@ -25,6 +27,8 @@ export default function ChatWidget() {
   const [streaming, setStreaming] = useState("");
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  const limitReached = messages.length >= MAX_MESSAGES;
 
   const scrollToBottom = useCallback(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -55,7 +59,7 @@ export default function ChatWidget() {
 
   const handleSend = async () => {
     const trimmed = input.trim();
-    if (!trimmed || loading) return;
+    if (!trimmed || loading || limitReached) return;
 
     const userMsg: Message = { id: nextId(), role: "user", content: trimmed };
     const newMessages = [...messages, userMsg];
@@ -230,6 +234,11 @@ export default function ChatWidget() {
 
           {/* Input */}
           <div className="border-t border-gray-200 px-4 py-3 shrink-0">
+            {limitReached && (
+              <p className="text-xs text-center text-gray-400 mb-2">
+                Conversation limit reached. Refresh to start a new session.
+              </p>
+            )}
             <div className="flex gap-2">
               <input
                 ref={inputRef}
@@ -237,13 +246,13 @@ export default function ChatWidget() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyDown}
-                placeholder={t("chat.placeholder")}
-                disabled={loading}
+                placeholder={limitReached ? "Limit reached" : t("chat.placeholder")}
+                disabled={loading || limitReached}
                 className="flex-1 border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-brand-accent transition-colors disabled:opacity-50"
               />
               <button
                 onClick={handleSend}
-                disabled={loading || !input.trim()}
+                disabled={loading || limitReached || !input.trim()}
                 className="bg-brand-accent text-white rounded-xl px-4 py-2 text-sm font-medium hover:bg-brand-accent/90 transition-colors disabled:opacity-50 shrink-0"
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

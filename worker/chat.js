@@ -89,9 +89,12 @@ export default {
         return Response.json({ error: "Messages required" }, { status: 400 });
       }
 
-      const recentMsgs = messages.slice(-15);
+      // Enforce limits
+      const MAX_MESSAGES = 10;
+      const MAX_INPUT_LENGTH = 800;
+      const recentMsgs = messages.slice(-MAX_MESSAGES);
       const userMsgs = recentMsgs.filter((m) => m.role === "user");
-      const lastMsg = userMsgs[userMsgs.length - 1]?.content || "";
+      const lastMsg = (userMsgs[userMsgs.length - 1]?.content || "").slice(0, MAX_INPUT_LENGTH);
 
       // RAG + Web search in parallel
       const [ragChunks, webResults] = await Promise.all([
