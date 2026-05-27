@@ -11,7 +11,7 @@ interface Message {
 const MAX_INPUT_CHARS = 800;
 const CHAT_ENDPOINT = "https://chinamotor-chat.chinamotor-org.workers.dev";
 const WELCOME_MESSAGE =
-  "Hello. I am the Chinamotor buyer-side knowledge assistant. I can help you think through motor sourcing risks, supplier verification, sample-to-production consistency, and what should be checked before committing to a China motor supplier. I do not recommend specific suppliers or promise zero-risk outcomes.";
+  "Hello. I can help you review motor sourcing questions, supplier information, sample-to-production consistency, and pre-shipment risk points before a purchasing decision is made. I do not recommend specific suppliers or provide formal certification advice.";
 
 let msgCounter = 0;
 function nextId() {
@@ -110,7 +110,7 @@ export default function ChatWidget() {
       const errMessage =
         error instanceof Error
           ? error.message
-          : "The knowledge assistant is temporarily unavailable. Please email contact@chinamotor.org for sourcing assessment requests.";
+          : "The assistant is temporarily unavailable. Please email contact@chinamotor.org for sourcing assessment requests.";
       setMessages((prev) => [...prev, { id: nextId(), role: "assistant", content: errMessage }].slice(-10));
     } finally {
       setLoading(false);
@@ -146,8 +146,8 @@ export default function ChatWidget() {
         <div className="fixed bottom-24 right-6 z-50 w-[380px] max-w-[calc(100vw-3rem)] h-[560px] max-h-[calc(100vh-8rem)] bg-white rounded-2xl shadow-2xl border border-gray-200 flex flex-col overflow-hidden">
           <div className="bg-brand-dark text-white px-5 py-4 flex items-start justify-between shrink-0">
             <div>
-              <h3 className="font-semibold text-sm">Chinamotor Knowledge Assistant</h3>
-              <p className="text-xs text-gray-400">Buyer-side motor sourcing knowledge base</p>
+              <h3 className="font-semibold text-sm">Chinamotor Assistant</h3>
+              <p className="text-xs text-gray-400">Motor sourcing and verification questions</p>
             </div>
             <button onClick={() => setOpen(false)} className="text-gray-400 hover:text-white transition-colors" aria-label="Close chat">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -191,7 +191,7 @@ export default function ChatWidget() {
 
           <div className="border-t border-gray-200 px-4 py-3 shrink-0">
             <p className="mb-2 text-[11px] leading-relaxed text-gray-500">
-              General sourcing information only. No supplier recommendation, formal certification, legal advice, or zero-risk promise.
+              General sourcing information only. No supplier recommendation, formal certification advice, legal advice, or guarantee of outcome.
             </p>
             <div className="flex gap-2">
               <input
