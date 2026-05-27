@@ -20,7 +20,7 @@ export default function Footer() {
             <li><Link href="/categories" className="hover:text-brand-accent transition-colors">Motor Categories</Link></li>
             <li><Link href="/verification-framework" className="hover:text-brand-accent transition-colors">Verification Framework</Link></li>
             <li><Link href="/knowledge-base" className="hover:text-brand-accent transition-colors">Knowledge Base</Link></li>
-            <li><Link href="/#contact" className="hover:text-brand-accent transition-colors">Request Assessment</Link></li>
+            <li><Link href="/request-assessment" className="hover:text-brand-accent transition-colors">Request Assessment</Link></li>
           </ul>
         </div>
 
