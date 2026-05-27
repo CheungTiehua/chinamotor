@@ -1,14 +1,10 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
 import { ShieldBadge } from "@/components/svg/ShieldBadge";
 
 export default function HeroSection() {
-  const scrollTo = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-  };
-
   return (
     <section id="home" className="min-h-screen bg-brand-dark flex items-center pt-16">
       <div className="max-w-7xl mx-auto px-6 py-20 grid lg:grid-cols-2 gap-12 items-center">
@@ -17,8 +13,8 @@ export default function HeroSection() {
           <p className="text-brand-accent font-medium text-lg mb-6">A procurement knowledge base and verification service for selected motor categories.</p>
           <p className="text-gray-300 text-base mb-10 leading-relaxed max-w-xl">We help overseas companies review supplier information, sample consistency, production evidence, and shipment-stage risk before major purchasing decisions are made.</p>
           <div className="flex flex-col sm:flex-row gap-4 mb-8">
-            <button onClick={() => scrollTo("contact")} className="bg-brand-accent text-white font-semibold px-8 py-3.5 rounded-lg hover:bg-brand-accent/90 transition-colors text-sm">Request a Sourcing Assessment</button>
-            <button onClick={() => scrollTo("paradox")} className="border-2 border-brand-accent text-brand-accent font-semibold px-8 py-3.5 rounded-lg hover:bg-brand-accent hover:text-white transition-colors text-sm">Explore the Knowledge Base</button>
+            <Link href="/request-assessment" className="bg-brand-accent text-white font-semibold px-8 py-3.5 rounded-lg hover:bg-brand-accent/90 transition-colors text-sm text-center">Request a Sourcing Assessment</Link>
+            <Link href="/knowledge-base" className="border-2 border-brand-accent text-brand-accent font-semibold px-8 py-3.5 rounded-lg hover:bg-brand-accent hover:text-white transition-colors text-sm text-center">Explore the Knowledge Base</Link>
           </div>
           <div className="flex flex-wrap gap-4 text-xs text-gray-400">
             <span className="flex items-center gap-1.5"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0A438A" strokeWidth="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>Supplier information review</span>
