@@ -25,7 +25,7 @@ export default function Footer() {
           <h3 className="text-white font-bold text-lg mb-4">Contact</h3>
           <ul className="space-y-2 text-sm text-gray-300">
             <li><a href="mailto:contact@chinamotor.org" className="hover:text-brand-accent transition-colors">contact@chinamotor.org</a></li>
-            <li className="pt-2 text-xs text-gray-400">English-only public site for overseas buyers</li>
+            <li className="pt-2 text-xs text-gray-400">English-first public site; multilingual roadmap for overseas buyers</li>
           </ul>
         </div>
       </div>
