@@ -3,10 +3,10 @@
 import { motion } from "framer-motion";
 
 const stats = [
-  { value: "Buyer-side", label: "not supplier advertising" },
-  { value: "Selected", label: "motor categories only" },
-  { value: "Verified", label: "claims before commitment" },
-  { value: "English-first", label: "multilingual roadmap" },
+  { value: "Risk", label: "reviewed before purchase" },
+  { value: "Claims", label: "checked with evidence" },
+  { value: "Samples", label: "matched to production" },
+  { value: "Scope", label: "defined before work" },
 ];
 
 export default function TrustBar() {
