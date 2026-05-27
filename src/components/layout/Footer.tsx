@@ -7,7 +7,7 @@ export default function Footer() {
         <div>
           <h3 className="text-white font-bold text-lg mb-4">chinamotor.org</h3>
           <p className="text-sm leading-relaxed text-gray-300">
-            Buyer-side knowledge base and procurement control service for selected China motor categories. We are not a supplier directory, factory marketplace, or official certification body.
+            Procurement knowledge base and verification service for selected China motor categories. We are not a supplier directory, factory marketplace, or official certification body.
           </p>
         </div>
 
@@ -16,7 +16,7 @@ export default function Footer() {
           <ul className="space-y-2 text-sm">
             <li><a href="#paradox" className="hover:text-brand-accent transition-colors">Sourcing Risks</a></li>
             <li><a href="#verify" className="hover:text-brand-accent transition-colors">Verification Framework</a></li>
-            <li><a href="#standards" className="hover:text-brand-accent transition-colors">Buyer Knowledge Base</a></li>
+            <li><a href="#standards" className="hover:text-brand-accent transition-colors">Knowledge Base</a></li>
             <li><a href="#contact" className="hover:text-brand-accent transition-colors">Request Assessment</a></li>
           </ul>
         </div>
@@ -25,7 +25,7 @@ export default function Footer() {
           <h3 className="text-white font-bold text-lg mb-4">Contact</h3>
           <ul className="space-y-2 text-sm text-gray-300">
             <li><a href="mailto:contact@chinamotor.org" className="hover:text-brand-accent transition-colors">contact@chinamotor.org</a></li>
-            <li className="pt-2 text-xs text-gray-400">English-first public site; multilingual roadmap for overseas buyers</li>
+            <li className="pt-2 text-xs text-gray-400">For sourcing assessment and verification requests</li>
           </ul>
         </div>
       </div>
