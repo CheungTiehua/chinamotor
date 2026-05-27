@@ -9,7 +9,7 @@ const NAV_ITEMS = [
   { href: "/categories", label: "Categories" },
   { href: "/verification-framework", label: "Framework" },
   { href: "/knowledge-base", label: "Knowledge" },
-  { href: "/#contact", label: "Contact" },
+  { href: "/request-assessment", label: "Assessment" },
 ];
 
 export default function Navbar() {
