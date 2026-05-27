@@ -6,7 +6,6 @@ import ProtectionSection from "@/components/sections/ProtectionSection";
 import ModelSection from "@/components/sections/ModelSection";
 import VerifySection from "@/components/sections/VerifySection";
 import StandardsSection from "@/components/sections/StandardsSection";
-import ExpertsSection from "@/components/sections/ExpertsSection";
 import CasesSection from "@/components/sections/CasesSection";
 import FAQSection from "@/components/sections/FAQSection";
 import AboutSection from "@/components/sections/AboutSection";
@@ -23,7 +22,6 @@ export default function Home() {
       <ModelSection />
       <VerifySection />
       <StandardsSection />
-      <ExpertsSection />
       <CasesSection />
       <FAQSection />
       <AboutSection />
