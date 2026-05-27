@@ -20,22 +20,22 @@ const roboto = Roboto({
 });
 
 export const metadata: Metadata = {
-  title: "chinamotor.org | The Guardian of Your Motor Supply Chain in China",
+  title: "chinamotor.org | China Motor Sourcing Review",
   description:
-    "100% Transparent Buyer's Agent. Zero-Risk Pre-Compensation Protection. Backed by Decades of Industrial Excellence.",
+    "Procurement knowledge base and verification service for selected motor categories sourced from China.",
   openGraph: {
-    title: "chinamotor.org | The Guardian of Your Motor Supply Chain in China",
+    title: "chinamotor.org | China Motor Sourcing Review",
     description:
-      "100% Transparent Buyer's Agent. Zero-Risk Pre-Compensation Protection.",
+      "Review supplier information, sample consistency, production evidence, and shipment-stage risk before purchasing decisions.",
     type: "website",
     locale: "en_US",
     siteName: "chinamotor.org",
   },
   twitter: {
     card: "summary_large_image",
-    title: "chinamotor.org | Motor Supply Chain Guardian",
+    title: "chinamotor.org | China Motor Sourcing Review",
     description:
-      "100% Transparent Buyer's Agent. Zero-Risk Pre-Compensation Protection.",
+      "Procurement knowledge base and verification service for selected motor categories sourced from China.",
   },
 };
 
