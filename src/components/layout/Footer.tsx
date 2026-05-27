@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 export default function Footer() {
   return (
     <footer className="bg-brand-dark text-gray-300">
@@ -14,10 +16,11 @@ export default function Footer() {
         <div>
           <h3 className="text-white font-bold text-lg mb-4">Quick Links</h3>
           <ul className="space-y-2 text-sm">
-            <li><a href="#paradox" className="hover:text-brand-accent transition-colors">Sourcing Risks</a></li>
-            <li><a href="#verify" className="hover:text-brand-accent transition-colors">Verification Framework</a></li>
-            <li><a href="#standards" className="hover:text-brand-accent transition-colors">Knowledge Base</a></li>
-            <li><a href="#contact" className="hover:text-brand-accent transition-colors">Request Assessment</a></li>
+            <li><Link href="/sourcing-risks" className="hover:text-brand-accent transition-colors">Sourcing Risks</Link></li>
+            <li><Link href="/categories" className="hover:text-brand-accent transition-colors">Motor Categories</Link></li>
+            <li><Link href="/verification-framework" className="hover:text-brand-accent transition-colors">Verification Framework</Link></li>
+            <li><Link href="/knowledge-base" className="hover:text-brand-accent transition-colors">Knowledge Base</Link></li>
+            <li><Link href="/#contact" className="hover:text-brand-accent transition-colors">Request Assessment</Link></li>
           </ul>
         </div>
 
