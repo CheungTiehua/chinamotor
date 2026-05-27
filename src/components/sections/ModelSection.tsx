@@ -7,29 +7,29 @@ export default function ModelSection() {
     <section id="model" className="bg-brand-light py-24">
       <div className="max-w-7xl mx-auto px-6">
         <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
-          <h2 className="section-h2 text-brand-dark mb-6">Buyer-Side Service Model</h2>
+          <h2 className="section-h2 text-brand-dark mb-6">Service Model</h2>
           <p className="text-body mb-12 max-w-3xl">
-            We are not a supplier directory or a trading-company storefront. We work from the buyer side: define the requirement, screen the sourcing path, verify critical claims, and help control production risk before shipment.
+            The service is structured around defined scope, evidence review, production-stage checkpoints, and clear responsibility boundaries. It is not a supplier listing service or a factory promotion channel.
           </p>
         </motion.div>
 
         <div className="grid md:grid-cols-2 gap-10">
           <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="bg-white rounded-xl p-8 shadow-md">
-            <h3 className="font-bold text-xl text-brand-dark mb-4">Transparent Engagement</h3>
+            <h3 className="font-bold text-xl text-brand-dark mb-4">Defined Engagement</h3>
             <p className="text-sm text-brand-body leading-relaxed mb-4">
-              Service fees are agreed in advance based on scope, category complexity, order stage, and the level of verification required.
+              Service fees and responsibilities are agreed in advance based on scope, category complexity, order stage, and the level of review required.
             </p>
             <ul className="space-y-2 text-sm text-brand-body">
               <li>• No public supplier advertising model</li>
               <li>• No factory ranking marketplace</li>
-              <li>• No hidden supplier promotion inside the service scope</li>
+              <li>• No undisclosed supplier promotion inside the agreed scope</li>
             </ul>
           </motion.div>
 
           <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="bg-white rounded-xl p-8 shadow-md">
-            <h3 className="font-bold text-xl text-brand-dark mb-4">Quality Response Framework</h3>
+            <h3 className="font-bold text-xl text-brand-dark mb-4">Issue Response Framework</h3>
             <p className="text-sm text-brand-body leading-relaxed mb-4">
-              For selected engagements, we define issue-response rules before production starts. This is a commercial response framework, not an insurance product or a promise of zero risk.
+              For selected engagements, issue-response rules can be defined before production starts. This is a commercial service framework, not an insurance product or a guarantee of outcome.
             </p>
             <p className="text-xs text-gray-500 leading-relaxed">
               Exact responsibilities depend on the agreed scope, product category, inspection plan, and contract structure.
@@ -41,9 +41,9 @@ export default function ModelSection() {
           <h3 className="font-bold text-lg text-brand-dark mb-8 text-center">How the Service Works</h3>
           <div className="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-0">
             {[
-              { label: "Overseas Buyer", sub: "Requirement & risk concern" },
-              { label: "chinamotor.org", sub: "Buyer-side control partner" },
-              { label: "Selected Supplier Path", sub: "Reviewed, verified, monitored" },
+              { label: "Requirement", sub: "Category, application, risk concern" },
+              { label: "Review", sub: "Claims, samples, documents, process" },
+              { label: "Decision", sub: "Evidence before commitment" },
             ].map((step, i) => (
               <div key={step.label} className="flex items-center">
                 <div className="bg-brand-dark text-white rounded-xl px-6 py-4 text-center min-w-44">
