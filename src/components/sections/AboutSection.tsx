@@ -1,44 +1,25 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useT } from "@/lib/i18n/LanguageContext";
-import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
 
 export default function AboutSection() {
-  const { t } = useT();
-
   return (
     <section id="about" className="bg-white py-24">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="grid md:grid-cols-2 gap-12 items-start">
-          {/* Image placeholder */}
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-          >
-            <ImagePlaceholder label="[Team Photo]" aspectRatio="square" />
-          </motion.div>
-
-          {/* Text */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <h2 className="section-h2 text-brand-dark mb-10 inline-block text-left">
-              {t("about.title")}
-            </h2>
-
-            <div className="space-y-5 text-body leading-relaxed">
-              <p>{t("about.p1")}</p>
-              <p>{t("about.p2")}</p>
-              <p>{t("about.p3")}</p>
-            </div>
-          </motion.div>
-        </div>
+      <div className="max-w-5xl mx-auto px-6">
+        <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
+          <h2 className="section-h2 text-brand-dark mb-8 inline-block text-left">About chinamotor.org</h2>
+          <div className="space-y-5 text-body leading-relaxed max-w-3xl">
+            <p>
+              chinamotor.org studies sourcing risk in selected motor categories and provides a structured way to review supplier information, technical claims, samples, production evidence, and shipment-stage checkpoints.
+            </p>
+            <p>
+              The site is not designed as a supplier directory or promotional catalog. Its purpose is to make the purchasing process clearer before deposits, production release, or shipment decisions are made.
+            </p>
+            <p>
+              Chinamotor Verified is developed as a review framework. It does not replace formal certification, destination-market compliance review, or the buyer's own engineering validation.
+            </p>
+          </div>
+        </motion.div>
       </div>
     </section>
   );
