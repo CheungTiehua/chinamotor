@@ -5,13 +5,13 @@ import { useT } from "@/lib/i18n/LanguageContext";
 import { ShieldBadge } from "@/components/svg/ShieldBadge";
 
 const NAV_ITEMS = [
-  { id: "home", key: "nav.home" },
-  { id: "paradox", key: "nav.risks" },
-  { id: "protection", key: "nav.control" },
-  { id: "model", key: "nav.service" },
-  { id: "verify", key: "nav.framework" },
-  { id: "standards", key: "nav.knowledge" },
-  { id: "contact", key: "nav.contact" },
+  { id: "home", label: "Home" },
+  { id: "paradox", label: "Risks" },
+  { id: "protection", label: "Control" },
+  { id: "model", label: "Service" },
+  { id: "verify", label: "Framework" },
+  { id: "standards", label: "Knowledge" },
+  { id: "contact", label: "Contact" },
 ];
 
 export default function Navbar() {
@@ -55,7 +55,7 @@ export default function Navbar() {
         <div className="hidden md:flex items-center gap-1">
           {NAV_ITEMS.map((item) => (
             <button key={item.id} onClick={() => scrollTo(item.id)} className={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${activeSection === item.id ? "text-white bg-brand-accent" : "text-gray-300 hover:text-white hover:bg-white/10"}`}>
-              {t(item.key)}
+              {item.label}
             </button>
           ))}
         </div>
@@ -73,7 +73,7 @@ export default function Navbar() {
         <div className="md:hidden bg-brand-dark border-t border-white/10">
           {NAV_ITEMS.map((item) => (
             <button key={item.id} onClick={() => scrollTo(item.id)} className={`block w-full text-left px-6 py-3 text-sm font-medium transition-colors ${activeSection === item.id ? "text-white bg-brand-accent" : "text-gray-300 hover:text-white hover:bg-white/5"}`}>
-              {t(item.key)}
+              {item.label}
             </button>
           ))}
         </div>
