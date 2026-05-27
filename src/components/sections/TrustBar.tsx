@@ -6,7 +6,7 @@ const stats = [
   { value: "Buyer-side", label: "not supplier advertising" },
   { value: "Selected", label: "motor categories only" },
   { value: "Verified", label: "claims before commitment" },
-  { value: "English-only", label: "for overseas buyers" },
+  { value: "English-first", label: "multilingual roadmap" },
 ];
 
 export default function TrustBar() {
