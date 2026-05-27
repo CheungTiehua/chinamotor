@@ -9,7 +9,7 @@ const standards = [
   },
   {
     title: "Supplier Capability Review",
-    desc: "We review whether the supplier's process, equipment, testing setup, and documentation match the buyer's category and application requirements.",
+    desc: "The supplier's process, equipment, testing setup, and documentation are compared with the category and application requirements.",
   },
   {
     title: "Sample-to-Production Control",
@@ -17,15 +17,15 @@ const standards = [
   },
   {
     title: "Document Claim Review",
-    desc: "Certification and test claims are reviewed as sourcing evidence, while formal certification remains the responsibility of qualified certification bodies.",
+    desc: "Certification and test claims are treated as sourcing evidence, while formal certification remains the responsibility of qualified certification bodies.",
   },
   {
     title: "Pre-Shipment Evidence",
-    desc: "Inspection logic focuses on evidence that can still change a buyer's decision before the shipment leaves China.",
+    desc: "The review focuses on evidence that can still inform a purchasing decision before the shipment leaves China.",
   },
   {
     title: "Scope Boundaries",
-    desc: "Chinamotor Verified is a buyer-side verification framework. It is not an official certification, insurance product, or zero-risk guarantee.",
+    desc: "The framework is not an official certification, insurance product, or guarantee of outcome.",
   },
 ];
 
@@ -36,9 +36,9 @@ export default function StandardsSection() {
     <section id="standards" className="bg-brand-dark py-24">
       <div className="max-w-7xl mx-auto px-6">
         <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
-          <h2 className="section-h2 text-white border-brand-accent mb-4">Buyer Knowledge Base</h2>
+          <h2 className="section-h2 text-white border-brand-accent mb-4">Knowledge Base</h2>
           <p className="text-body text-gray-400 mb-16 max-w-2xl">
-            The knowledge base is built for overseas buyers, not supplier promotion. It explains what should be checked, what can be controlled, and where formal certification or client-side decisions are still required.
+            The knowledge base explains what should be checked, which evidence matters, and where formal certification or client-side engineering decisions are still required.
           </p>
         </motion.div>
 
