@@ -1,11 +1,11 @@
 ---
 title: Fan and HVAC Motor Sourcing Risks
-url: https://chinamotor.org/#standards
+url: https://chinamotor.org/categories/fan-hvac-motors
 ---
 
 # Fan and HVAC Motor Sourcing Risks
 
-Fan and HVAC motors are suitable for early buyer-side knowledge-base coverage because overseas buyers often care about noise, heat, duty cycle, life, and batch consistency.
+Fan and HVAC motors are useful for early review because buyers often care about noise, heat, duty cycle, life, and batch consistency.
 
 ## Common Buyer Risks
 
@@ -21,4 +21,4 @@ A single sample may not show noise, vibration, or heat issues that appear across
 
 ## Chinamotor Scope
 
-Chinamotor helps buyers identify category-specific control points and review evidence before commitments or shipment. We do not replace formal product certification or final application testing by the buyer.
+Chinamotor helps review category-specific control points and shipment-stage evidence. The review does not replace formal product certification or final application testing.
