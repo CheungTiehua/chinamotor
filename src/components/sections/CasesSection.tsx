@@ -1,92 +1,61 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useT } from "@/lib/i18n/LanguageContext";
-import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
 
-const cases = [
-  { titleKey: "cases.1.title", descKey: "cases.1.desc" },
-  { titleKey: "cases.2.title", descKey: "cases.2.desc" },
-  { titleKey: "cases.3.title", descKey: "cases.3.desc" },
+const scenarios = [
+  {
+    title: "Approved sample, unstable batch",
+    desc: "A buyer receives a good sample, but production changes materials, bearings, or test discipline after the first purchase commitment.",
+  },
+  {
+    title: "Low quote, unclear assumptions",
+    desc: "The lowest offer looks attractive until insulation class, efficiency target, duty cycle, testing method, or component brands are reviewed in detail.",
+  },
+  {
+    title: "Documents without sourcing control",
+    desc: "Certificates and test reports may exist, but the buyer still needs to know whether the exact product, batch, and application are covered.",
+  },
 ];
 
-const testimonials = [
-  { quoteKey: "testimonials.1.quote", authorKey: "testimonials.1.author" },
-  { quoteKey: "testimonials.2.quote", authorKey: "testimonials.2.author" },
-  { quoteKey: "testimonials.3.quote", authorKey: "testimonials.3.author" },
+const principles = [
+  "No supplier directory",
+  "No public factory rankings",
+  "No named customer stories",
+  "No official certification claims",
+  "No zero-risk promises",
+  "Buyer-side evidence before commitment",
 ];
 
 export default function CasesSection() {
-  const { t } = useT();
-
   return (
     <section id="cases" className="bg-brand-light py-24">
       <div className="max-w-7xl mx-auto px-6">
-        {/* Case Studies */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mb-20"
-        >
-          <h2 className="section-h2 text-brand-dark mb-3">{t("cases.title")}</h2>
-          <p className="text-body text-gray-500 mb-8">{t("cases.subtitle")}</p>
-
-          <ImagePlaceholder label="[Project Photo]" aspectRatio="wide" className="mb-12" />
+        <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} className="mb-16">
+          <h2 className="section-h2 text-brand-dark mb-3">Common Sourcing Scenarios</h2>
+          <p className="text-body text-gray-500 mb-8 max-w-3xl">
+            We do not publish supplier names, factory rankings, or client identities. Instead, we explain repeatable risk patterns that overseas buyers should control before committing to production.
+          </p>
 
           <div className="grid md:grid-cols-3 gap-6">
-            {cases.map((item, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.1 }}
-                className="bg-white rounded-xl p-6 shadow-md"
-              >
-                <div className="w-10 h-10 rounded-full bg-brand-accent/10 text-brand-accent flex items-center justify-center font-bold text-lg mb-4">
-                  {i + 1}
-                </div>
-                <h3 className="font-bold text-brand-dark mb-2">{t(item.titleKey)}</h3>
-                <p className="text-body leading-relaxed">{t(item.descKey)}</p>
+            {scenarios.map((item, i) => (
+              <motion.div key={item.title} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: i * 0.1 }} className="bg-white rounded-xl p-6 shadow-md">
+                <div className="w-10 h-10 rounded-full bg-brand-accent/10 text-brand-accent flex items-center justify-center font-bold text-lg mb-4">{i + 1}</div>
+                <h3 className="font-bold text-brand-dark mb-2">{item.title}</h3>
+                <p className="text-body leading-relaxed">{item.desc}</p>
               </motion.div>
             ))}
           </div>
-
-          <p className="text-xs text-gray-400 mt-6 italic">{t("cases.note")}</p>
         </motion.div>
 
-        {/* Testimonials */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
-          <h2 className="section-h2 text-brand-dark mb-12">{t("testimonials.title")}</h2>
-
-          <div className="grid md:grid-cols-3 gap-6">
-            {testimonials.map((item, i) => (
-              <motion.blockquote
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.1 }}
-                className="bg-white rounded-xl p-6 shadow-md border-t-4 border-brand-accent"
-              >
-                <p className="text-body leading-relaxed italic mb-4 text-brand-body">
-                  {t(item.quoteKey)}
-                </p>
-                <footer className="text-xs text-gray-500 font-medium">
-                  — {t(item.authorKey)}
-                </footer>
-              </motion.blockquote>
+        <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
+          <h2 className="section-h2 text-brand-dark mb-8">Public Positioning Rules</h2>
+          <div className="grid md:grid-cols-3 gap-4">
+            {principles.map((item) => (
+              <div key={item} className="bg-white rounded-xl p-5 shadow-sm border border-gray-100 text-sm font-medium text-brand-dark">
+                {item}
+              </div>
             ))}
           </div>
-
-          <p className="text-xs text-gray-400 mt-6 italic">{t("testimonials.note")}</p>
         </motion.div>
       </div>
     </section>
