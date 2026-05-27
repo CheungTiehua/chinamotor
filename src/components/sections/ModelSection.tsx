@@ -1,91 +1,52 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useT } from "@/lib/i18n/LanguageContext";
 
 export default function ModelSection() {
-  const { t } = useT();
-
   return (
     <section id="model" className="bg-brand-light py-24">
       <div className="max-w-7xl mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
-          <h2 className="section-h2 text-brand-dark mb-6">
-            {t("model.title")}
-          </h2>
-          <p className="text-body mb-12 max-w-2xl">
-            {t("model.intro")}
+        <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
+          <h2 className="section-h2 text-brand-dark mb-6">Buyer-Side Service Model</h2>
+          <p className="text-body mb-12 max-w-3xl">
+            We are not a supplier directory or a trading-company storefront. We work from the buyer side: define the requirement, screen the sourcing path, verify critical claims, and help control production risk before shipment.
           </p>
         </motion.div>
 
         <div className="grid md:grid-cols-2 gap-10">
-          {/* Fee Model */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="bg-white rounded-xl p-8 shadow-md"
-          >
-            <h3 className="font-bold text-xl text-brand-dark mb-4">{t("model.fee.title")}</h3>
-            <div className="flex items-baseline gap-2 mb-6">
-              <span className="text-5xl font-bold text-brand-accent">{t("model.fee.range")}</span>
-              <span className="text-sm text-gray-500">{t("model.fee.unit")}</span>
-            </div>
-            <p className="text-sm text-brand-body leading-relaxed mb-6">
-              {t("model.fee.desc")}
+          <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="bg-white rounded-xl p-8 shadow-md">
+            <h3 className="font-bold text-xl text-brand-dark mb-4">Transparent Engagement</h3>
+            <p className="text-sm text-brand-body leading-relaxed mb-4">
+              Service fees are agreed in advance based on scope, category complexity, order stage, and the level of verification required.
             </p>
+            <ul className="space-y-2 text-sm text-brand-body">
+              <li>• No public supplier advertising model</li>
+              <li>• No factory ranking marketplace</li>
+              <li>• No hidden supplier promotion inside the service scope</li>
+            </ul>
           </motion.div>
 
-          {/* SLA Framework */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="bg-white rounded-xl p-8 shadow-md"
-          >
-            <h3 className="font-bold text-xl text-brand-dark mb-4">
-              {t("model.sla.title")}
-            </h3>
-            <p className="text-sm text-brand-body leading-relaxed mb-6">
-              {t("model.sla.desc")}
+          <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="bg-white rounded-xl p-8 shadow-md">
+            <h3 className="font-bold text-xl text-brand-dark mb-4">Quality Response Framework</h3>
+            <p className="text-sm text-brand-body leading-relaxed mb-4">
+              For selected engagements, we define issue-response rules before production starts. This is a commercial response framework, not an insurance product or a promise of zero risk.
             </p>
-            <a
-              href="/files/sla-framework-draft.pdf"
-              download
-              className="inline-flex items-center gap-2 bg-brand-accent text-white font-semibold px-6 py-3 rounded-lg hover:bg-brand-accent/90 transition-colors text-sm"
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" />
-              </svg>
-              {t("model.sla.btn")}
-            </a>
+            <p className="text-xs text-gray-500 leading-relaxed">
+              Exact responsibilities depend on the agreed scope, product category, inspection plan, and contract structure.
+            </p>
           </motion.div>
         </div>
 
-        {/* Flow Diagram */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          className="mt-16 bg-white rounded-xl p-8 shadow-md"
-        >
-          <h3 className="font-bold text-lg text-brand-dark mb-8 text-center">{t("model.flow.title")}</h3>
+        <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.3 }} className="mt-16 bg-white rounded-xl p-8 shadow-md">
+          <h3 className="font-bold text-lg text-brand-dark mb-8 text-center">How the Service Works</h3>
           <div className="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-0">
             {[
-              { label: t("model.flow.1.label"), sub: t("model.flow.1.sub") },
-              { label: t("model.flow.2.label"), sub: t("model.flow.2.sub") },
-              { label: t("model.flow.3.label"), sub: t("model.flow.3.sub") },
+              { label: "Overseas Buyer", sub: "Requirement & risk concern" },
+              { label: "chinamotor.org", sub: "Buyer-side control partner" },
+              { label: "Selected Supplier Path", sub: "Reviewed, verified, monitored" },
             ].map((step, i) => (
-              <div key={i} className="flex items-center">
-                <div className="bg-brand-dark text-white rounded-xl px-6 py-4 text-center min-w-40">
+              <div key={step.label} className="flex items-center">
+                <div className="bg-brand-dark text-white rounded-xl px-6 py-4 text-center min-w-44">
                   <p className="font-bold text-sm">{step.label}</p>
                   <p className="text-xs text-gray-400 mt-1">{step.sub}</p>
                 </div>
