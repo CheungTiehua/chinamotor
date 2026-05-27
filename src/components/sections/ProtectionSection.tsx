@@ -8,19 +8,19 @@ const controls = [
     title: "Requirement Review",
     subtitle: "Before supplier search",
     description:
-      "We help buyers turn application needs, duty cycles, environment, efficiency targets, and documentation requirements into a sourcing brief that factories can actually be measured against.",
+      "Application needs, duty cycles, environment, efficiency targets, and documentation requirements are organized into a sourcing brief that suppliers can be measured against.",
   },
   {
-    title: "Supplier & Sample Verification",
+    title: "Supplier and Sample Review",
     subtitle: "Before deposit and mass production",
     description:
-      "We review supplier capability, quotation assumptions, critical documents, sample performance, and the risks that usually remain invisible in platform-based sourcing.",
+      "Supplier capability, quotation assumptions, critical documents, sample performance, and hard-to-see sourcing risks are reviewed before larger commitments are made.",
   },
   {
-    title: "Production & Pre-Shipment Control",
-    subtitle: "Before avoidable risks leave the factory",
+    title: "Production and Shipment Checkpoints",
+    subtitle: "Before goods leave the factory",
     description:
-      "We focus on sample-to-production consistency, material substitution risk, inspection checkpoints, and pre-shipment evidence so buyers can make decisions before goods are already on the water.",
+      "Sample-to-production consistency, material substitution risk, inspection checkpoints, and pre-shipment evidence are reviewed while the buyer still has room to decide.",
   },
 ];
 
@@ -29,9 +29,9 @@ export default function ProtectionSection() {
     <section id="protection" className="bg-white py-24">
       <div className="max-w-7xl mx-auto px-6">
         <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
-          <h2 className="section-h2 text-brand-dark mb-4">What We Help Buyers Control</h2>
+          <h2 className="section-h2 text-brand-dark mb-4">Procurement Control Points</h2>
           <p className="text-body max-w-3xl mb-16">
-            We do not promise zero risk. We reduce avoidable sourcing risks by moving verification earlier in the buying process.
+            The goal is not to promise perfect outcomes. The goal is to move important checks earlier, before deposits, production release, and shipment.
           </p>
         </motion.div>
 
