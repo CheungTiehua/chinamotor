@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { Inter, Roboto } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
@@ -38,17 +39,21 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const host = (await headers()).get("host") || "";
+  const isZhHost = host.toLowerCase().startsWith("zh.");
+  const locale = isZhHost ? "zh" : "en";
+
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang={isZhHost ? "zh-CN" : "en"} suppressHydrationWarning>
       <body className={`${inter.variable} ${roboto.variable} font-sans antialiased`}>
-        <Navbar />
+        <Navbar locale={locale} />
         {children}
-        <Footer />
+        <Footer locale={locale} />
         <ChatWidget />
       </body>
     </html>
