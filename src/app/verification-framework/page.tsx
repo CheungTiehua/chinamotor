@@ -1,3 +1,11 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Verification Framework | chinamotor.org",
+  description:
+    "A structured review framework for supplier capability, documents, samples, production evidence, and sourcing scope limits.",
+};
+
 const scope = [
   "Supplier capability and process review",
   "Document and certification-claim review",
