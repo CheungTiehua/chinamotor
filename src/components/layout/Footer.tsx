@@ -2,33 +2,64 @@
 
 import Link from "next/link";
 
-export default function Footer() {
+type Locale = "en" | "zh";
+
+const copy = {
+  en: {
+    description:
+      "Procurement knowledge base and verification service for selected China motor categories. We are not a supplier directory, factory marketplace, or official certification body.",
+    quickLinks: "Quick Links",
+    links: [
+      { href: "/sourcing-risks", label: "Sourcing Risks" },
+      { href: "/categories", label: "Motor Categories" },
+      { href: "/verification-framework", label: "Verification Framework" },
+      { href: "/knowledge-base", label: "Knowledge Base" },
+      { href: "/request-assessment", label: "Request Assessment" },
+    ],
+    contact: "Contact",
+    note: "For sourcing assessment and verification requests",
+  },
+  zh: {
+    description:
+      "面向选定中国电机品类的采购知识库与审查服务。本中文站仅作内部脚手架和审批展示，不作为公开中文前台。",
+    quickLinks: "快速入口",
+    links: [
+      { href: "/sourcing-risks", label: "采购风险" },
+      { href: "/categories", label: "电机品类" },
+      { href: "/verification-framework", label: "审查框架" },
+      { href: "/knowledge-base", label: "知识库" },
+      { href: "/request-assessment", label: "评估入口" },
+    ],
+    contact: "联系",
+    note: "用于采购评估和审查需求沟通",
+  },
+};
+
+export default function Footer({ locale = "en" }: { locale?: Locale }) {
+  const t = copy[locale];
+
   return (
     <footer className="bg-brand-dark text-gray-300">
       <div className="max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 md:grid-cols-3 gap-10">
         <div>
           <h3 className="text-white font-bold text-lg mb-4">chinamotor.org</h3>
-          <p className="text-sm leading-relaxed text-gray-300">
-            Procurement knowledge base and verification service for selected China motor categories. We are not a supplier directory, factory marketplace, or official certification body.
-          </p>
+          <p className="text-sm leading-relaxed text-gray-300">{t.description}</p>
         </div>
 
         <div>
-          <h3 className="text-white font-bold text-lg mb-4">Quick Links</h3>
+          <h3 className="text-white font-bold text-lg mb-4">{t.quickLinks}</h3>
           <ul className="space-y-2 text-sm">
-            <li><Link href="/sourcing-risks" className="hover:text-brand-accent transition-colors">Sourcing Risks</Link></li>
-            <li><Link href="/categories" className="hover:text-brand-accent transition-colors">Motor Categories</Link></li>
-            <li><Link href="/verification-framework" className="hover:text-brand-accent transition-colors">Verification Framework</Link></li>
-            <li><Link href="/knowledge-base" className="hover:text-brand-accent transition-colors">Knowledge Base</Link></li>
-            <li><Link href="/request-assessment" className="hover:text-brand-accent transition-colors">Request Assessment</Link></li>
+            {t.links.map((item) => (
+              <li key={item.href}><Link href={item.href} className="hover:text-brand-accent transition-colors">{item.label}</Link></li>
+            ))}
           </ul>
         </div>
 
         <div>
-          <h3 className="text-white font-bold text-lg mb-4">Contact</h3>
+          <h3 className="text-white font-bold text-lg mb-4">{t.contact}</h3>
           <ul className="space-y-2 text-sm text-gray-300">
             <li><a href="mailto:contact@chinamotor.org" className="hover:text-brand-accent transition-colors">contact@chinamotor.org</a></li>
-            <li className="pt-2 text-xs text-gray-400">For sourcing assessment and verification requests</li>
+            <li className="pt-2 text-xs text-gray-400">{t.note}</li>
           </ul>
         </div>
       </div>
