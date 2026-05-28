@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect, useCallback } from "react";
+import { usePathname } from "next/navigation";
 
 interface Message {
   id: string;
@@ -8,10 +9,39 @@ interface Message {
   content: string;
 }
 
+type Locale = "en" | "zh";
+
 const MAX_INPUT_CHARS = 800;
 const CHAT_ENDPOINT = "https://chinamotor-chat.chinamotor-org.workers.dev";
-const WELCOME_MESSAGE =
-  "Hello. I can help you review motor sourcing questions, supplier information, sample-to-production consistency, and pre-shipment risk points before a purchasing decision is made. I do not recommend specific suppliers or provide formal certification advice.";
+
+const copy = {
+  en: {
+    welcome:
+      "Hello. I can help you review motor sourcing questions, supplier information, sample-to-production consistency, and pre-shipment risk points before a purchasing decision is made. I do not recommend specific suppliers or provide formal certification advice.",
+    title: "Chinamotor Assistant",
+    subtitle: "Motor sourcing and verification questions",
+    disclaimer: "General sourcing information only. No supplier recommendation, formal certification advice, legal advice, or guarantee of outcome.",
+    placeholder: "Ask about motor sourcing risks...",
+    emptyAnswer: "I did not receive a usable answer. Please try again with a narrower sourcing question.",
+    unavailable: "The assistant is temporarily unavailable. Please email contact@chinamotor.org for sourcing assessment requests.",
+    tooMany: "Too many requests. Please wait a moment and try again.",
+    open: "Open chat",
+    close: "Close chat",
+  },
+  zh: {
+    welcome:
+      "你好。我可以帮助你梳理电机采购问题、供应商资料、样品到量产一致性，以及出货前风险点。此助手不推荐具体供应商，也不提供正式认证、法律意见或结果担保。",
+    title: "Chinamotor 助手",
+    subtitle: "电机采购与审查问题",
+    disclaimer: "仅提供一般采购信息。不推荐具体供应商，不提供正式认证建议、法律意见或结果担保。",
+    placeholder: "请输入电机采购风险问题...",
+    emptyAnswer: "没有收到可用回答。请把采购问题缩小范围后再试。",
+    unavailable: "助手暂时不可用。采购评估需求请发送邮件至 contact@chinamotor.org。",
+    tooMany: "请求过多。请稍等后再试。",
+    open: "打开聊天",
+    close: "关闭聊天",
+  },
+};
 
 let msgCounter = 0;
 function nextId() {
@@ -19,9 +49,11 @@ function nextId() {
 }
 
 export default function ChatWidget() {
+  const pathname = usePathname();
+  const [host, setHost] = useState("");
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
-    { id: nextId(), role: "assistant", content: WELCOME_MESSAGE },
+    { id: nextId(), role: "assistant", content: copy.en.welcome },
   ]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
@@ -29,9 +61,27 @@ export default function ChatWidget() {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
+  const isZhHost = host.startsWith("zh.chinamotor.org");
+  const isZhPath = pathname.startsWith("/zh");
+  const locale: Locale = isZhHost || isZhPath ? "zh" : "en";
+  const t = copy[locale];
+
   const scrollToBottom = useCallback(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, []);
+
+  useEffect(() => {
+    setHost(window.location.hostname);
+  }, []);
+
+  useEffect(() => {
+    setMessages((prev) => {
+      if (prev.length === 1 && prev[0].role === "assistant") {
+        return [{ ...prev[0], content: t.welcome }];
+      }
+      return prev;
+    });
+  }, [t.welcome]);
 
   useEffect(() => {
     scrollToBottom();
@@ -65,7 +115,7 @@ export default function ChatWidget() {
         const errData = await response.json().catch(() => ({}));
         const errMsg =
           response.status === 429
-            ? "Too many requests. Please wait a moment and try again."
+            ? t.tooMany
             : errData.error || `API error: ${response.status}`;
         throw new Error(errMsg);
       }
@@ -103,15 +153,12 @@ export default function ChatWidget() {
         }
       }
 
-      const finalContent = fullContent || "I did not receive a usable answer. Please try again with a narrower sourcing question.";
+      const finalContent = fullContent || t.emptyAnswer;
       const assistantMsg: Message = { id: nextId(), role: "assistant", content: finalContent };
       setMessages((prev) => [...prev, assistantMsg].slice(-10));
       setStreaming("");
     } catch (error) {
-      const errMessage =
-        error instanceof Error
-          ? error.message
-          : "The assistant is temporarily unavailable. Please email contact@chinamotor.org for sourcing assessment requests.";
+      const errMessage = error instanceof Error ? error.message : t.unavailable;
       const assistantMsg: Message = { id: nextId(), role: "assistant", content: errMessage };
       setMessages((prev) => [...prev, assistantMsg].slice(-10));
     } finally {
@@ -131,7 +178,7 @@ export default function ChatWidget() {
       <button
         onClick={() => setOpen(!open)}
         className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-brand-accent text-white shadow-lg hover:bg-brand-accent/90 transition-all flex items-center justify-center"
-        aria-label={open ? "Close chat" : "Open chat"}
+        aria-label={open ? t.close : t.open}
       >
         {open ? (
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -148,10 +195,10 @@ export default function ChatWidget() {
         <div className="fixed bottom-24 right-6 z-50 w-[380px] max-w-[calc(100vw-3rem)] h-[560px] max-h-[calc(100vh-8rem)] bg-white rounded-2xl shadow-2xl border border-gray-200 flex flex-col overflow-hidden">
           <div className="bg-brand-dark text-white px-5 py-4 flex items-start justify-between shrink-0">
             <div>
-              <h3 className="font-semibold text-sm">Chinamotor Assistant</h3>
-              <p className="text-xs text-gray-400">Motor sourcing and verification questions</p>
+              <h3 className="font-semibold text-sm">{t.title}</h3>
+              <p className="text-xs text-gray-400">{t.subtitle}</p>
             </div>
-            <button onClick={() => setOpen(false)} className="text-gray-400 hover:text-white transition-colors" aria-label="Close chat">
+            <button onClick={() => setOpen(false)} className="text-gray-400 hover:text-white transition-colors" aria-label={t.close}>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M18 6L6 18M6 6l12 12" />
               </svg>
@@ -192,9 +239,7 @@ export default function ChatWidget() {
           </div>
 
           <div className="border-t border-gray-200 px-4 py-3 shrink-0">
-            <p className="mb-2 text-[11px] leading-relaxed text-gray-500">
-              General sourcing information only. No supplier recommendation, formal certification advice, legal advice, or guarantee of outcome.
-            </p>
+            <p className="mb-2 text-[11px] leading-relaxed text-gray-500">{t.disclaimer}</p>
             <div className="flex gap-2">
               <input
                 ref={inputRef}
@@ -203,7 +248,7 @@ export default function ChatWidget() {
                 maxLength={MAX_INPUT_CHARS}
                 onChange={(e) => setInput(e.target.value.slice(0, MAX_INPUT_CHARS))}
                 onKeyDown={handleKeyDown}
-                placeholder="Ask about motor sourcing risks..."
+                placeholder={t.placeholder}
                 disabled={loading}
                 className="flex-1 border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-brand-accent transition-colors disabled:opacity-50"
               />
