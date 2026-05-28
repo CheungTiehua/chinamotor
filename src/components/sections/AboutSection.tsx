@@ -16,7 +16,7 @@ export default function AboutSection() {
               The site is not designed as a supplier directory or promotional catalog. Its purpose is to make the purchasing process clearer before deposits, production release, or shipment decisions are made.
             </p>
             <p>
-              Chinamotor Verified is developed as a review framework. It does not replace formal certification, destination-market compliance review, or the buyer's own engineering validation.
+              Chinamotor Verified is developed as a review framework. It does not replace formal certification, destination-market compliance review, or engineering validation by the purchaser.
             </p>
           </div>
         </motion.div>
