@@ -28,7 +28,7 @@ export default function ParadoxSection() {
               In cross-border motor sourcing, the lowest quote often hides risks that only appear after production starts: material substitution, unclear certification claims, sample-to-batch inconsistency, and limited recourse after shipment.
             </p>
             <p className="text-body leading-relaxed">
-              Chinamotor.org is built for buyers who want a clearer sourcing path before they commit. We help identify what should be checked, what can be controlled, and what remains outside any responsible sourcing partner's scope.
+              Chinamotor.org is built for buyers who want a clearer sourcing path before they commit. We help identify what should be checked, what can be controlled, and what remains outside any responsible sourcing review scope.
             </p>
           </div>
 
@@ -43,7 +43,7 @@ export default function ParadoxSection() {
             </motion.div>
 
             <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="bg-white rounded-xl p-8 border-l-4 border-brand-accent shadow-md">
-              <h3 className="text-lg font-bold text-brand-accent mb-3">Buyer-Side Control Points</h3>
+              <h3 className="text-lg font-bold text-brand-accent mb-3">Procurement Control Points</h3>
               <ul className="space-y-2 text-sm text-brand-body">
                 {controlItems.map((item) => (
                   <li key={item} className="flex items-start gap-2"><span className="text-brand-accent mt-1">&#10003;</span>{item}</li>
