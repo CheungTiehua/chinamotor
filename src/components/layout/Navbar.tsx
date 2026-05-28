@@ -4,17 +4,29 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { ShieldBadge } from "@/components/svg/ShieldBadge";
 
-const NAV_ITEMS = [
-  { href: "/sourcing-risks", label: "Risks" },
-  { href: "/categories", label: "Categories" },
-  { href: "/verification-framework", label: "Framework" },
-  { href: "/knowledge-base", label: "Knowledge" },
-  { href: "/request-assessment", label: "Assessment" },
-];
+type Locale = "en" | "zh";
 
-export default function Navbar() {
+const navItems = {
+  en: [
+    { href: "/sourcing-risks", label: "Risks" },
+    { href: "/categories", label: "Categories" },
+    { href: "/verification-framework", label: "Framework" },
+    { href: "/knowledge-base", label: "Knowledge" },
+    { href: "/request-assessment", label: "Assessment" },
+  ],
+  zh: [
+    { href: "/sourcing-risks", label: "采购风险" },
+    { href: "/categories", label: "品类" },
+    { href: "/verification-framework", label: "审查框架" },
+    { href: "/knowledge-base", label: "知识库" },
+    { href: "/request-assessment", label: "评估入口" },
+  ],
+};
+
+export default function Navbar({ locale = "en" }: { locale?: Locale }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const items = navItems[locale];
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
@@ -32,7 +44,7 @@ export default function Navbar() {
         </Link>
 
         <div className="hidden md:flex items-center gap-1">
-          {NAV_ITEMS.map((item) => (
+          {items.map((item) => (
             <Link key={item.href} href={item.href} className="px-3 py-2 rounded-md text-sm font-medium transition-colors text-gray-300 hover:text-white hover:bg-white/10">
               {item.label}
             </Link>
@@ -50,7 +62,7 @@ export default function Navbar() {
 
       {mobileOpen && (
         <div className="md:hidden bg-brand-dark border-t border-white/10">
-          {NAV_ITEMS.map((item) => (
+          {items.map((item) => (
             <Link key={item.href} href={item.href} onClick={() => setMobileOpen(false)} className="block w-full text-left px-6 py-3 text-sm font-medium transition-colors text-gray-300 hover:text-white hover:bg-white/5">
               {item.label}
             </Link>
