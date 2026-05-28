@@ -46,7 +46,7 @@ export default function ChatWidget() {
     if (!trimmed || loading) return;
 
     const userMsg: Message = { id: nextId(), role: "user", content: trimmed };
-    const newMessages = [...messages, userMsg].slice(-10);
+    const newMessages: Message[] = [...messages, userMsg].slice(-10);
     setMessages(newMessages);
     setInput("");
     setLoading(true);
@@ -104,14 +104,16 @@ export default function ChatWidget() {
       }
 
       const finalContent = fullContent || "I did not receive a usable answer. Please try again with a narrower sourcing question.";
-      setMessages((prev) => [...prev, { id: nextId(), role: "assistant", content: finalContent }].slice(-10));
+      const assistantMsg: Message = { id: nextId(), role: "assistant", content: finalContent };
+      setMessages((prev) => [...prev, assistantMsg].slice(-10));
       setStreaming("");
     } catch (error) {
       const errMessage =
         error instanceof Error
           ? error.message
           : "The assistant is temporarily unavailable. Please email contact@chinamotor.org for sourcing assessment requests.";
-      setMessages((prev) => [...prev, { id: nextId(), role: "assistant", content: errMessage }].slice(-10));
+      const assistantMsg: Message = { id: nextId(), role: "assistant", content: errMessage };
+      setMessages((prev) => [...prev, assistantMsg].slice(-10));
     } finally {
       setLoading(false);
     }
