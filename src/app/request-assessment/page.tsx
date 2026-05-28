@@ -1,3 +1,11 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Request Assessment | chinamotor.org",
+  description:
+    "Send basic motor sourcing information for an initial review of category scope, sourcing stage, and evidence needs.",
+};
+
 const requestedInfo = [
   "Company name and country or region",
   "Motor category and application",
