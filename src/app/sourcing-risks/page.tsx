@@ -1,3 +1,11 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Sourcing Risks | chinamotor.org",
+  description:
+    "Review common China motor sourcing risks before deposit, production release, or shipment decisions.",
+};
+
 const risks = [
   {
     title: "A low quote can hide changed assumptions",
