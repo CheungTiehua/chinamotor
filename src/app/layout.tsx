@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Roboto } from "next/font/google";
 import "./globals.css";
-import { LanguageProvider } from "@/lib/i18n/LanguageContext";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ChatWidget from "@/components/chat/ChatWidget";
@@ -47,12 +46,10 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${inter.variable} ${roboto.variable} font-sans antialiased`}>
-        <LanguageProvider>
-          <Navbar />
-          {children}
-          <Footer />
-          <ChatWidget />
-        </LanguageProvider>
+        <Navbar />
+        {children}
+        <Footer />
+        <ChatWidget />
       </body>
     </html>
   );
