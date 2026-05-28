@@ -5,28 +5,28 @@ import { motion, AnimatePresence } from "framer-motion";
 
 const faqs = [
   {
-    q: "Are you a supplier directory or marketplace?",
-    a: "No. Chinamotor.org is not a supplier directory, advertising platform, or factory ranking site. We work from the buyer side and focus on selected sourcing risks, verification logic, and procurement control.",
+    q: "Is chinamotor.org a supplier directory or marketplace?",
+    a: "No. The site does not publish supplier lists, sell factory advertising, or rank factories. It focuses on sourcing questions, evidence review, category risks, and defined scope boundaries.",
   },
   {
-    q: "Do you guarantee zero risk?",
-    a: "No. No responsible sourcing partner can promise zero risk. Our role is to reduce avoidable risks by moving supplier, sample, document, and production verification earlier in the buying process.",
+    q: "Can a sourcing review remove all risk?",
+    a: "No. A sourcing review can reduce avoidable uncertainty by moving supplier, sample, document, production, and shipment checks earlier. It cannot remove every commercial, technical, or compliance risk.",
   },
   {
     q: "What does Chinamotor Verified mean?",
-    a: "It is a buyer-side verification framework. It helps review supplier capability, claims, samples, documents, and production evidence. It does not replace CE, UL, IEC, ISO, or any formal certification body.",
+    a: "It is a structured review framework for supplier capability, claims, samples, documents, and production-stage evidence. It does not replace CE, UL, IEC, ISO, or any formal certification body.",
   },
   {
     q: "Why not work directly with factories?",
-    a: "Some buyers can and should work directly with factories. The challenge is information asymmetry: a supplier controls what it shows, while the buyer carries the cost of verifying claims across distance, language, and production stages.",
+    a: "Some buyers can work directly with factories. The challenge is knowing which claims require evidence, which assumptions should be fixed before production, and which risks should be reviewed before shipment.",
   },
   {
-    q: "What motor categories do you focus on first?",
-    a: "The first focus areas are selected categories where sourcing risks can be reasonably checked and controlled, especially pump motors and fan / HVAC motors. Broader industrial, gear, and limited-scope BLDC categories may follow after review.",
+    q: "Which motor categories are reviewed first?",
+    a: "The first focus areas are categories where sourcing risks can be described and checked with practical evidence, especially pump motors and fan / HVAC motors. Broader industrial, gear, and limited-scope BLDC categories may follow after review.",
   },
   {
-    q: "Do you name suppliers or clients publicly?",
-    a: "No. The public site does not publish supplier lists, factory rankings, named customer stories, or specific company references. The site explains methods, risk patterns, boundaries, and service logic.",
+    q: "Are supplier or client names published?",
+    a: "No. The public site does not publish supplier lists, factory rankings, named customer stories, or specific company references. It explains methods, risk patterns, boundaries, and review logic.",
   },
 ];
 
