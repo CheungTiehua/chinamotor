@@ -24,25 +24,21 @@ const navItems = {
   ],
 };
 
-function resolveHref(href: string, locale: Locale, isZhHost: boolean) {
-  if (locale !== "zh") return href;
-  return isZhHost ? href : `/zh${href}`;
+function resolveHref(href: string, locale: Locale) {
+  return locale === "zh" ? `/zh${href}` : href;
 }
 
 export default function Navbar({ locale: forcedLocale }: { locale?: Locale }) {
   const pathname = usePathname();
-  const [host, setHost] = useState("");
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const isZhHost = host.startsWith("zh.chinamotor.org");
   const isZhPath = pathname.startsWith("/zh");
-  const locale: Locale = forcedLocale || isZhHost || isZhPath ? "zh" : "en";
+  const locale: Locale = forcedLocale || isZhPath ? "zh" : "en";
   const items = navItems[locale];
-  const homeHref = locale === "zh" ? (isZhHost ? "/" : "/zh") : "/";
+  const homeHref = locale === "zh" ? "/zh" : "/";
 
   useEffect(() => {
-    setHost(window.location.hostname);
     const handleScroll = () => setScrolled(window.scrollY > 50);
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
@@ -59,7 +55,7 @@ export default function Navbar({ locale: forcedLocale }: { locale?: Locale }) {
 
         <div className="hidden md:flex items-center gap-1">
           {items.map((item) => (
-            <Link key={item.href} href={resolveHref(item.href, locale, isZhHost)} className="px-3 py-2 rounded-md text-sm font-medium transition-colors text-gray-300 hover:text-white hover:bg-white/10">
+            <Link key={item.href} href={resolveHref(item.href, locale)} className="px-3 py-2 rounded-md text-sm font-medium transition-colors text-gray-300 hover:text-white hover:bg-white/10">
               {item.label}
             </Link>
           ))}
@@ -77,7 +73,7 @@ export default function Navbar({ locale: forcedLocale }: { locale?: Locale }) {
       {mobileOpen && (
         <div className="md:hidden bg-brand-dark border-t border-white/10">
           {items.map((item) => (
-            <Link key={item.href} href={resolveHref(item.href, locale, isZhHost)} onClick={() => setMobileOpen(false)} className="block w-full text-left px-6 py-3 text-sm font-medium transition-colors text-gray-300 hover:text-white hover:bg-white/5">
+            <Link key={item.href} href={resolveHref(item.href, locale)} onClick={() => setMobileOpen(false)} className="block w-full text-left px-6 py-3 text-sm font-medium transition-colors text-gray-300 hover:text-white hover:bg-white/5">
               {item.label}
             </Link>
           ))}
