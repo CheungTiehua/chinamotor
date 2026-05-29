@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 
 type Locale = "en" | "zh";
@@ -23,7 +22,7 @@ const copy = {
   },
   zh: {
     description:
-      "面向选定中国电机品类的采购知识库与审查服务。本中文站仅作内部脚手架和审批展示，不作为公开中文前台。",
+      "面向选定中国电机品类的采购知识库与审查服务。本中文站作为中文版本和内部审阅版本使用，不进入英文站导航。",
     quickLinks: "快速入口",
     links: [
       { href: "/sourcing-risks", label: "采购风险" },
@@ -37,22 +36,14 @@ const copy = {
   },
 };
 
-function resolveHref(href: string, locale: Locale, isZhHost: boolean) {
-  if (locale !== "zh") return href;
-  return isZhHost ? href : `/zh${href}`;
+function resolveHref(href: string, locale: Locale) {
+  return locale === "zh" ? `/zh${href}` : href;
 }
 
 export default function Footer({ locale: forcedLocale }: { locale?: Locale }) {
   const pathname = usePathname();
-  const [host, setHost] = useState("");
-
-  useEffect(() => {
-    setHost(window.location.hostname);
-  }, []);
-
-  const isZhHost = host.startsWith("zh.chinamotor.org");
   const isZhPath = pathname.startsWith("/zh");
-  const locale: Locale = forcedLocale || isZhHost || isZhPath ? "zh" : "en";
+  const locale: Locale = forcedLocale || isZhPath ? "zh" : "en";
   const t = copy[locale];
 
   return (
@@ -67,7 +58,7 @@ export default function Footer({ locale: forcedLocale }: { locale?: Locale }) {
           <h3 className="text-white font-bold text-lg mb-4">{t.quickLinks}</h3>
           <ul className="space-y-2 text-sm">
             {t.links.map((item) => (
-              <li key={item.href}><Link href={resolveHref(item.href, locale, isZhHost)} className="hover:text-brand-accent transition-colors">{item.label}</Link></li>
+              <li key={item.href}><Link href={resolveHref(item.href, locale)} className="hover:text-brand-accent transition-colors">{item.label}</Link></li>
             ))}
           </ul>
         </div>
