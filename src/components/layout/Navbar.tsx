@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { ShieldBadge } from "@/components/svg/ShieldBadge";
 
 type Locale = "en" | "zh";
@@ -29,21 +28,23 @@ function resolveHref(href: string, locale: Locale) {
 }
 
 export default function Navbar({ locale: forcedLocale }: { locale?: Locale }) {
-  const pathname = usePathname();
+  const [locale, setLocale] = useState<Locale>(forcedLocale || "en");
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const isZhPath = pathname.startsWith("/zh");
-  const locale: Locale = forcedLocale || isZhPath ? "zh" : "en";
-  const items = navItems[locale];
-  const homeHref = locale === "zh" ? "/zh" : "/";
-
   useEffect(() => {
+    if (!forcedLocale && window.location.pathname.startsWith("/zh")) {
+      setLocale("zh");
+    }
+
     const handleScroll = () => setScrolled(window.scrollY > 50);
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [forcedLocale]);
+
+  const items = navItems[locale];
+  const homeHref = locale === "zh" ? "/zh" : "/";
 
   return (
     <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${scrolled ? "bg-brand-dark/95 backdrop-blur-sm shadow-lg" : "bg-brand-dark"}`}>
