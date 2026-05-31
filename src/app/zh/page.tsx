@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "中文脚手架 | chinamotor.org",
@@ -8,11 +7,11 @@ export const metadata: Metadata = {
 };
 
 const cards = [
-  { title: "采购风险", href: "/sourcing-risks", text: "梳理报价、样品、文件、出货阶段中容易被忽略的采购风险。" },
-  { title: "电机品类", href: "/categories", text: "聚焦可被审查、可被边界化的选定电机品类，而不是做全品类目录。" },
-  { title: "审查框架", href: "/verification-framework", text: "解释 Chinamotor Verified 是什么、审查什么，以及不替代什么。" },
-  { title: "知识库", href: "/knowledge-base", text: "把采购风险、品类审查、证据要求和边界说明组织成知识入口。" },
-  { title: "评估入口", href: "/request-assessment", text: "说明客户或内部人员在请求采购审查前应准备哪些信息。" },
+  { title: "采购风险", text: "梳理报价、样品、文件、出货阶段中容易被忽略的采购风险。" },
+  { title: "电机品类", text: "聚焦可被审查、可被边界化的选定电机品类，而不是做全品类目录。" },
+  { title: "审查框架", text: "解释 Chinamotor Verified 是什么、审查什么，以及不替代什么。" },
+  { title: "知识库", text: "把采购风险、品类审查、证据要求和边界说明组织成知识入口。" },
+  { title: "评估入口", text: "说明客户或内部人员在请求采购审查前应准备哪些信息。" },
 ];
 
 export default function ZhHomePage() {
@@ -32,10 +31,10 @@ export default function ZhHomePage() {
 
         <div className="grid md:grid-cols-2 gap-6 mb-14">
           {cards.map((item) => (
-            <Link key={item.title} href={item.href} className="rounded-xl border border-gray-200 p-6 shadow-sm hover:border-brand-accent hover:shadow-md transition-all block">
+            <article key={item.title} className="rounded-xl border border-gray-200 p-6 shadow-sm block">
               <h2 className="text-xl font-bold text-brand-dark mb-3">{item.title}</h2>
               <p className="text-brand-body leading-relaxed">{item.text}</p>
-            </Link>
+            </article>
           ))}
         </div>
 
