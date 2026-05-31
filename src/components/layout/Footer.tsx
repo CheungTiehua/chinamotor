@@ -25,11 +25,7 @@ const copy = {
       "面向选定中国电机品类的采购知识库与审查服务。本中文站作为中文版本和内部审阅版本使用，不进入英文站导航。",
     quickLinks: "快速入口",
     links: [
-      { href: "/sourcing-risks", label: "采购风险" },
-      { href: "/categories", label: "电机品类" },
-      { href: "/verification-framework", label: "审查框架" },
-      { href: "/knowledge-base", label: "知识库" },
-      { href: "/request-assessment", label: "评估入口" },
+      { href: "/zh", label: "中文说明首页" },
     ],
     contact: "联系",
     note: "用于采购评估和审查需求沟通",
@@ -37,13 +33,15 @@ const copy = {
 };
 
 function resolveHref(href: string, locale: Locale) {
-  return locale === "zh" ? `/zh${href}` : href;
+  if (locale !== "zh") return href;
+  if (href === "/zh" || href.startsWith("/zh/")) return href;
+  return `/zh${href}`;
 }
 
 export default function Footer({ locale: forcedLocale }: { locale?: Locale }) {
   const pathname = usePathname();
   const isZhPath = pathname.startsWith("/zh");
-  const locale: Locale = forcedLocale || isZhPath ? "zh" : "en";
+  const locale: Locale = forcedLocale ?? (isZhPath ? "zh" : "en");
   const t = copy[locale];
 
   return (
