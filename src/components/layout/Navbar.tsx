@@ -15,16 +15,14 @@ const navItems = {
     { href: "/request-assessment", label: "Assessment" },
   ],
   zh: [
-    { href: "/sourcing-risks", label: "采购风险" },
-    { href: "/categories", label: "品类" },
-    { href: "/verification-framework", label: "审查框架" },
-    { href: "/knowledge-base", label: "知识库" },
-    { href: "/request-assessment", label: "评估入口" },
+    { href: "/zh", label: "中文说明" },
   ],
 };
 
 function resolveHref(href: string, locale: Locale) {
-  return locale === "zh" ? `/zh${href}` : href;
+  if (locale !== "zh") return href;
+  if (href === "/zh" || href.startsWith("/zh/")) return href;
+  return `/zh${href}`;
 }
 
 export default function Navbar({ locale: forcedLocale }: { locale?: Locale }) {
