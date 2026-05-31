@@ -15,7 +15,11 @@ const navItems = {
     { href: "/request-assessment", label: "Assessment" },
   ],
   zh: [
-    { href: "/zh", label: "中文说明" },
+    { href: "/sourcing-risks", label: "风险" },
+    { href: "/categories", label: "品类" },
+    { href: "/verification-framework", label: "框架" },
+    { href: "/knowledge-base", label: "知识库" },
+    { href: "/request-assessment", label: "评估" },
   ],
 };
 
