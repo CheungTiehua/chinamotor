@@ -7,10 +7,10 @@ The site presents a procurement knowledge base and a sourcing assessment entry p
 ## Current positioning
 
 - Public-facing language: English.
-- Hidden Chinese version: `/zh`.
-- The Chinese version is not a public Chinese market site and should not be linked from the English navigation.
-- The Chinese version exists for internal review, explanation, and approval communication.
-- When English content is updated, the matching Chinese explanation page should be reviewed and updated in the same maintenance pass.
+- Full Chinese mirror: `/zh`.
+- The Chinese mirror must match the English site in structure and service logic.
+- The Chinese mirror is not linked from the English navigation and does not need a public EN/ZH switcher.
+- When English content is updated, the corresponding Chinese mirror page should be updated in the same maintenance pass.
 
 ## Domain and deployment
 
@@ -68,9 +68,9 @@ Do not manually edit `src/lib/rag/kb-embedded.ts`. Update the Markdown source fi
 
 The older `knowledge-base/` concept is not the current buyer-side content source unless intentionally revived.
 
-## Chinese hidden site rule
+## Chinese mirror rule
 
-The Chinese route is available at:
+The Chinese mirror is available at:
 
 ```text
 /zh
@@ -80,9 +80,23 @@ Rules:
 
 1. Do not add a public EN/ZH switcher to the English site.
 2. Do not add `/zh` to the public English navigation.
-3. Keep `/zh` marked as no-index.
-4. When English content or service positioning changes, update the Chinese internal explanation in the same pass.
-5. Chinese pages should explain the same service logic and boundaries, not create a separate Chinese commercial offer.
+3. Keep `/zh` marked as no-index unless the publication strategy changes.
+4. Keep the Chinese mirror structurally aligned with the English site.
+5. When English content or service positioning changes, update the corresponding Chinese page in the same pass.
+6. Chinese pages should express the same service logic and boundaries, not create a separate offer.
+
+Current mirrored routes:
+
+```text
+/zh
+/zh/sourcing-risks
+/zh/categories
+/zh/categories/pump-motors
+/zh/categories/fan-hvac-motors
+/zh/verification-framework
+/zh/knowledge-base
+/zh/request-assessment
+```
 
 ## Service boundary
 
