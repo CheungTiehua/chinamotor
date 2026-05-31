@@ -22,10 +22,14 @@ const copy = {
   },
   zh: {
     description:
-      "面向选定中国电机品类的采购知识库与审查服务。本中文站作为中文版本和内部审阅版本使用，不进入英文站导航。",
+      "面向选定中国电机品类的采购知识库与审查服务。我们不是供应商目录、工厂平台或官方认证机构。",
     quickLinks: "快速入口",
     links: [
-      { href: "/zh", label: "中文说明首页" },
+      { href: "/sourcing-risks", label: "采购风险" },
+      { href: "/categories", label: "电机品类" },
+      { href: "/verification-framework", label: "审查框架" },
+      { href: "/knowledge-base", label: "知识库" },
+      { href: "/request-assessment", label: "请求审查" },
     ],
     contact: "联系",
     note: "用于采购评估和审查需求沟通",
