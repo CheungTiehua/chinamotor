@@ -96,6 +96,7 @@ Current mirrored routes:
 /zh/verification-framework
 /zh/knowledge-base
 /zh/request-assessment
+/zh/privacy
 ```
 
 ## Page maintenance checklist
@@ -137,6 +138,12 @@ Recommended v1:
 
 Until an email service, CRM, or database is intentionally configured, the form may generate a structured email to `contact@chinamotor.org`. Do not add server-side email sending without documented environment variables and deployment instructions.
 
+## Privacy notice
+
+The public privacy page is `/privacy`. The Chinese mirror is `/zh/privacy` and should remain no-index with the rest of `/zh`.
+
+The assessment form must keep a visible privacy notice link before submission. If intake fields change, review the privacy notice in the same pass.
+
 ## Service boundary
 
 The site should keep the following boundary clear:
@@ -147,6 +154,19 @@ The site should keep the following boundary clear:
 - It should not claim to provide formal certification.
 - It should not provide legal advice.
 - It should not guarantee purchasing outcomes.
+
+## Technical freeze checklist
+
+Before returning to business work, verify:
+
+- Cloudflare deployment succeeds.
+- English pages open without Chinese navigation leakage.
+- `/zh` mirror pages open without falling back to English routes.
+- `/request-assessment` and `/zh/request-assessment` validate required fields.
+- Assessment form fallback opens a structured email to `contact@chinamotor.org` when server-side email is not configured.
+- `/privacy` and `/zh/privacy` open correctly.
+- Footer privacy links point to the correct language route.
+- `robots.txt` disallows `/zh` and `sitemap.xml` excludes `/zh` routes.
 
 ## Useful scripts
 
