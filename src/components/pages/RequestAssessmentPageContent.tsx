@@ -1,3 +1,7 @@
+"use client";
+
+import { useMemo, useState } from "react";
+
 const content = {
   en: {
     eyebrow: "Request Assessment",
@@ -10,7 +14,37 @@ const content = {
       "This is not a quotation, formal certification, legal opinion, or guarantee of outcome. It is an intake step for deciding whether a structured sourcing review is appropriate.",
     sendTitle: "Send your request",
     sendText:
-      "Use email for the first stage. A structured form can be added later once the assessment fields are stable.",
+      "Complete the fields below. The form will prepare a structured email to contact@chinamotor.org. No data is stored by this website in this version.",
+    submitLabel: "Prepare email request",
+    emailFallback: "Or email us directly:",
+    fields: {
+      company: "Company name",
+      country: "Country or region",
+      email: "Contact email",
+      category: "Motor category",
+      application: "Application",
+      stage: "Current sourcing stage",
+      targetMarket: "Target market",
+      volume: "Estimated volume",
+      concern: "Main concern",
+      documents: "Existing documents or supplier information",
+      notes: "Additional notes",
+    },
+    placeholders: {
+      company: "Company or project name",
+      country: "Country / region",
+      email: "name@example.com",
+      category: "Pump motor, fan / HVAC motor, gear motor, BLDC, etc.",
+      application: "Where and how the motor will be used",
+      stage: "New search, supplier comparison, sample review, pilot order, mass production...",
+      targetMarket: "EU, North America, Middle East, domestic market, etc.",
+      volume: "Estimated annual volume or project quantity",
+      concern: "Price gap, supplier reliability, sample consistency, certification claim, production risk, shipment evidence...",
+      documents: "Datasheets, drawings, quotations, test reports, photos, supplier files...",
+      notes: "Any context that helps explain the request",
+    },
+    requiredNote: "Required fields: company name, country or region, contact email, motor category, application, sourcing stage, and main concern.",
+    missingRequired: "Please complete the required fields before preparing the email.",
     requestedInfo: [
       "Company name and country or region",
       "Motor category and application",
@@ -37,7 +71,37 @@ const content = {
       "这不是报价、正式认证、法律意见或结果担保。它是用于判断结构化采购审查是否适合当前项目的前置步骤。",
     sendTitle: "发送你的请求",
     sendText:
-      "第一阶段请使用邮件。等评估字段稳定后，可以再加入结构化表单。",
+      "请填写下方字段。此版本会生成一封结构化邮件发送至 contact@chinamotor.org，网站本身不会保存数据。",
+    submitLabel: "生成邮件请求",
+    emailFallback: "也可以直接发邮件：",
+    fields: {
+      company: "公司名称",
+      country: "国家或地区",
+      email: "联系人邮箱",
+      category: "电机品类",
+      application: "应用场景",
+      stage: "当前采购阶段",
+      targetMarket: "目标市场",
+      volume: "预计数量",
+      concern: "主要担忧",
+      documents: "已有资料或供应商信息",
+      notes: "补充信息",
+    },
+    placeholders: {
+      company: "公司或项目名称",
+      country: "国家 / 地区",
+      email: "name@example.com",
+      category: "泵用电机、风机 / HVAC 电机、齿轮电机、BLDC 等",
+      application: "电机将用于哪里、如何使用",
+      stage: "新供应商搜索、供应商比较、样品审查、小批试产、批量生产等",
+      targetMarket: "欧盟、北美、中东、本地市场等",
+      volume: "预计年采购量或项目数量",
+      concern: "价格差异、供应商可靠性、样品一致性、认证声明、生产风险、出货证据等",
+      documents: "数据表、图纸、报价、测试报告、照片、供应商文件等",
+      notes: "任何有助于说明请求的背景信息",
+    },
+    requiredNote: "必填字段：公司名称、国家或地区、联系人邮箱、电机品类、应用场景、采购阶段和主要担忧。",
+    missingRequired: "请先填写必填字段，再生成邮件。",
     requestedInfo: [
       "公司名称和所在国家或地区",
       "电机品类和应用场景",
@@ -56,9 +120,66 @@ const content = {
 };
 
 type Locale = keyof typeof content;
+type FormKey = keyof typeof content.en.fields;
+
+type FormState = Record<FormKey, string>;
+
+const initialFormState: FormState = {
+  company: "",
+  country: "",
+  email: "",
+  category: "",
+  application: "",
+  stage: "",
+  targetMarket: "",
+  volume: "",
+  concern: "",
+  documents: "",
+  notes: "",
+};
+
+const requiredFields: FormKey[] = ["company", "country", "email", "category", "application", "stage", "concern"];
+
+function buildEmailBody(form: FormState, labels: Record<FormKey, string>) {
+  return Object.entries(form)
+    .map(([key, value]) => `${labels[key as FormKey]}: ${value || "-"}`)
+    .join("\n");
+}
+
+function Field({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <label className="block">
+      <span className="block text-sm font-semibold text-brand-dark mb-2">{label}</span>
+      {children}
+    </label>
+  );
+}
 
 export default function RequestAssessmentPageContent({ locale = "en" }: { locale?: Locale }) {
   const t = content[locale];
+  const [form, setForm] = useState<FormState>(initialFormState);
+  const [showError, setShowError] = useState(false);
+
+  const isComplete = requiredFields.every((field) => form[field].trim().length > 0);
+  const mailtoHref = useMemo(() => {
+    const subject = locale === "zh" ? "采购审查请求" : "Sourcing Assessment Request";
+    const body = buildEmailBody(form, t.fields);
+    return `mailto:contact@chinamotor.org?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }, [form, locale, t.fields]);
+
+  function updateField(field: FormKey, value: string) {
+    setForm((current) => ({ ...current, [field]: value }));
+    if (showError) setShowError(false);
+  }
+
+  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!isComplete) {
+      setShowError(true);
+      return;
+    }
+    window.location.href = mailtoHref;
+  }
 
   return (
     <main className="bg-white pt-28 pb-24">
@@ -100,15 +221,60 @@ export default function RequestAssessmentPageContent({ locale = "en" }: { locale
           </article>
         </div>
 
-        <div className="rounded-xl bg-brand-dark p-8 text-white">
+        <section className="rounded-xl bg-brand-dark p-6 md:p-8 text-white">
           <h2 className="text-2xl font-bold mb-3">{t.sendTitle}</h2>
-          <p className="text-gray-300 mb-6 max-w-2xl">
-            {t.sendText}
-          </p>
-          <a href="mailto:contact@chinamotor.org?subject=Sourcing%20Assessment%20Request" className="inline-flex bg-brand-accent text-white font-semibold px-8 py-3.5 rounded-lg hover:bg-brand-accent/90 transition-colors text-sm">
-            contact@chinamotor.org
-          </a>
-        </div>
+          <p className="text-gray-300 mb-3 max-w-2xl">{t.sendText}</p>
+          <p className="text-xs text-gray-400 mb-8">{t.requiredNote}</p>
+
+          <form onSubmit={handleSubmit} className="grid md:grid-cols-2 gap-5 text-left">
+            <Field label={t.fields.company}>
+              <input value={form.company} onChange={(event) => updateField("company", event.target.value)} placeholder={t.placeholders.company} className="w-full rounded-lg border border-white/10 bg-white px-4 py-3 text-sm text-brand-dark outline-none focus:border-brand-accent" />
+            </Field>
+            <Field label={t.fields.country}>
+              <input value={form.country} onChange={(event) => updateField("country", event.target.value)} placeholder={t.placeholders.country} className="w-full rounded-lg border border-white/10 bg-white px-4 py-3 text-sm text-brand-dark outline-none focus:border-brand-accent" />
+            </Field>
+            <Field label={t.fields.email}>
+              <input type="email" value={form.email} onChange={(event) => updateField("email", event.target.value)} placeholder={t.placeholders.email} className="w-full rounded-lg border border-white/10 bg-white px-4 py-3 text-sm text-brand-dark outline-none focus:border-brand-accent" />
+            </Field>
+            <Field label={t.fields.category}>
+              <input value={form.category} onChange={(event) => updateField("category", event.target.value)} placeholder={t.placeholders.category} className="w-full rounded-lg border border-white/10 bg-white px-4 py-3 text-sm text-brand-dark outline-none focus:border-brand-accent" />
+            </Field>
+            <Field label={t.fields.application}>
+              <input value={form.application} onChange={(event) => updateField("application", event.target.value)} placeholder={t.placeholders.application} className="w-full rounded-lg border border-white/10 bg-white px-4 py-3 text-sm text-brand-dark outline-none focus:border-brand-accent" />
+            </Field>
+            <Field label={t.fields.stage}>
+              <input value={form.stage} onChange={(event) => updateField("stage", event.target.value)} placeholder={t.placeholders.stage} className="w-full rounded-lg border border-white/10 bg-white px-4 py-3 text-sm text-brand-dark outline-none focus:border-brand-accent" />
+            </Field>
+            <Field label={t.fields.targetMarket}>
+              <input value={form.targetMarket} onChange={(event) => updateField("targetMarket", event.target.value)} placeholder={t.placeholders.targetMarket} className="w-full rounded-lg border border-white/10 bg-white px-4 py-3 text-sm text-brand-dark outline-none focus:border-brand-accent" />
+            </Field>
+            <Field label={t.fields.volume}>
+              <input value={form.volume} onChange={(event) => updateField("volume", event.target.value)} placeholder={t.placeholders.volume} className="w-full rounded-lg border border-white/10 bg-white px-4 py-3 text-sm text-brand-dark outline-none focus:border-brand-accent" />
+            </Field>
+            <Field label={t.fields.concern}>
+              <textarea value={form.concern} onChange={(event) => updateField("concern", event.target.value)} placeholder={t.placeholders.concern} rows={4} className="w-full rounded-lg border border-white/10 bg-white px-4 py-3 text-sm text-brand-dark outline-none focus:border-brand-accent" />
+            </Field>
+            <Field label={t.fields.documents}>
+              <textarea value={form.documents} onChange={(event) => updateField("documents", event.target.value)} placeholder={t.placeholders.documents} rows={4} className="w-full rounded-lg border border-white/10 bg-white px-4 py-3 text-sm text-brand-dark outline-none focus:border-brand-accent" />
+            </Field>
+            <div className="md:col-span-2">
+              <Field label={t.fields.notes}>
+                <textarea value={form.notes} onChange={(event) => updateField("notes", event.target.value)} placeholder={t.placeholders.notes} rows={4} className="w-full rounded-lg border border-white/10 bg-white px-4 py-3 text-sm text-brand-dark outline-none focus:border-brand-accent" />
+              </Field>
+            </div>
+
+            {showError && <p className="md:col-span-2 text-sm text-red-200">{t.missingRequired}</p>}
+
+            <div className="md:col-span-2 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+              <button type="submit" className="inline-flex bg-brand-accent text-white font-semibold px-8 py-3.5 rounded-lg hover:bg-brand-accent/90 transition-colors text-sm">
+                {t.submitLabel}
+              </button>
+              <p className="text-sm text-gray-400">
+                {t.emailFallback} <a href="mailto:contact@chinamotor.org" className="text-brand-accent hover:underline">contact@chinamotor.org</a>
+              </p>
+            </div>
+          </form>
+        </section>
       </section>
     </main>
   );
