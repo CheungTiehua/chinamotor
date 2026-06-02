@@ -98,6 +98,45 @@ Current mirrored routes:
 /zh/request-assessment
 ```
 
+## Page maintenance checklist
+
+Before changing public page content or structure, check this list:
+
+1. If a public English route is added, add the matching `/zh` route in the same change.
+2. If an English page structure changes, update the shared page component instead of editing English and Chinese pages separately.
+3. If English copy changes, update the Chinese copy in the same shared component or the same maintenance pass.
+4. Keep the English navigation free of a public language switcher unless the publication strategy changes.
+5. Keep `/zh` excluded from the public sitemap and marked no-index unless the publication strategy changes.
+6. After deployment, verify both the English URL and its `/zh` mirror URL.
+
+Preferred implementation pattern:
+
+```text
+src/components/pages/*PageContent.tsx
+```
+
+Use shared page content components with `locale="en"` and `locale="zh"` wherever practical. Avoid building a separate Chinese page with a different structure.
+
+## Assessment intake form
+
+The assessment request page should collect structured project information, but the first production version should avoid unnecessary backend complexity.
+
+Recommended v1:
+
+- Company name
+- Country or region
+- Contact email
+- Motor category
+- Application
+- Current sourcing stage
+- Target market
+- Estimated volume
+- Main concern
+- Existing documents or supplier information
+- Additional notes
+
+Until an email service, CRM, or database is intentionally configured, the form may generate a structured email to `contact@chinamotor.org`. Do not add server-side email sending without documented environment variables and deployment instructions.
+
 ## Service boundary
 
 The site should keep the following boundary clear:
