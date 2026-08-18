@@ -17,27 +17,31 @@ const CHAT_ENDPOINT = "https://chinamotor-chat.chinamotor-org.workers.dev";
 const copy = {
   en: {
     welcome:
-      "Hello. I can help you review motor sourcing questions, supplier information, sample-to-production consistency, and pre-shipment risk points before a purchasing decision is made. I do not recommend specific suppliers or provide formal certification advice.",
+      "Hello. I can help with sourcing questions for electromechanical products, supplier information, sample-to-production consistency, and pre-shipment risk points before a purchasing decision is made. I do not recommend specific suppliers or provide formal certification advice.",
     title: "Chinamotor Assistant",
-    subtitle: "Motor sourcing and verification questions",
+    subtitle: "Electromechanical sourcing and verification",
     disclaimer: "General sourcing information only. No supplier recommendation, formal certification advice, legal advice, or guarantee of outcome.",
-    placeholder: "Ask about motor sourcing risks...",
-    emptyAnswer: "I did not receive a usable answer. Please try again with a narrower sourcing question.",
-    unavailable: "The assistant is temporarily unavailable. Please email contact@chinamotor.org for sourcing assessment requests.",
+    placeholder: "Ask about electromechanical sourcing...",
+    emptyAnswer: "I did not receive a usable answer. Please try again with a more specific sourcing question.",
+    unavailable: "The assistant is temporarily unavailable. Please email contact@chinamotor.org for procurement-support requests.",
     tooMany: "Too many requests. Please wait a moment and try again.",
+    clearMemory: "Clear memory",
+    clearedMemory: "This chat memory has been cleared.",
     open: "Open chat",
     close: "Close chat",
   },
   zh: {
     welcome:
-      "你好。我可以帮助你梳理电机采购问题、供应商资料、样品到量产一致性，以及出货前风险点。此助手不推荐具体供应商，也不提供正式认证、法律意见或结果担保。",
+      "你好。我可以帮助你梳理机电类产品采购问题、供应商资料、样品到量产一致性，以及出货前风险点。此助手不推荐具体供应商，也不提供正式认证、法律意见或结果担保。",
     title: "Chinamotor 助手",
-    subtitle: "电机采购与审查问题",
+    subtitle: "机电类采购与审查问题",
     disclaimer: "仅提供一般采购信息。不推荐具体供应商，不提供正式认证建议、法律意见或结果担保。",
-    placeholder: "请输入电机采购风险问题...",
-    emptyAnswer: "没有收到可用回答。请把采购问题缩小范围后再试。",
-    unavailable: "助手暂时不可用。采购评估需求请发送邮件至 contact@chinamotor.org。",
+    placeholder: "请输入机电类采购问题...",
+    emptyAnswer: "没有收到可用回答。请补充更具体的采购信息后再试。",
+    unavailable: "助手暂时不可用。采购支持需求请发送邮件至 contact@chinamotor.org。",
     tooMany: "请求过多。请稍等后再试。",
+    clearMemory: "清除记忆",
+    clearedMemory: "已清除此聊天记忆。",
     open: "打开聊天",
     close: "关闭聊天",
   },
@@ -60,6 +64,7 @@ export default function ChatWidget() {
   const [streaming, setStreaming] = useState("");
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const sessionIdRef = useRef("");
 
   const isZhHost = host.startsWith("zh.chinamotor.org");
   const isZhPath = pathname.startsWith("/zh");
@@ -72,6 +77,13 @@ export default function ChatWidget() {
 
   useEffect(() => {
     setHost(window.location.hostname);
+    const storageKey = "chinamotor-chat-session";
+    let sessionId = window.localStorage.getItem(storageKey);
+    if (!sessionId) {
+      sessionId = window.crypto.randomUUID();
+      window.localStorage.setItem(storageKey, sessionId);
+    }
+    sessionIdRef.current = sessionId;
   }, []);
 
   useEffect(() => {
@@ -107,6 +119,7 @@ export default function ChatWidget() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          sessionId: sessionIdRef.current,
           messages: newMessages.map((m) => ({ role: m.role, content: m.content.slice(0, MAX_INPUT_CHARS) })),
         }),
       });
@@ -173,6 +186,26 @@ export default function ChatWidget() {
     }
   };
 
+  const handleClearMemory = async () => {
+    if (loading || !sessionIdRef.current) return;
+    try {
+      const response = await fetch(CHAT_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "clear_session", sessionId: sessionIdRef.current }),
+      });
+      if (!response.ok) throw new Error("Unable to clear memory");
+      setMessages([
+        { id: nextId(), role: "assistant", content: t.welcome },
+        { id: nextId(), role: "assistant", content: t.clearedMemory },
+      ]);
+      setStreaming("");
+    } catch {
+      const unavailableMsg: Message = { id: nextId(), role: "assistant", content: t.unavailable };
+      setMessages((prev) => [...prev, unavailableMsg].slice(-10));
+    }
+  };
+
   return (
     <>
       <button
@@ -198,11 +231,16 @@ export default function ChatWidget() {
               <h3 className="font-semibold text-sm">{t.title}</h3>
               <p className="text-xs text-gray-400">{t.subtitle}</p>
             </div>
-            <button onClick={() => setOpen(false)} className="text-gray-400 hover:text-white transition-colors" aria-label={t.close}>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M18 6L6 18M6 6l12 12" />
-              </svg>
-            </button>
+            <div className="flex items-center gap-3">
+              <button onClick={handleClearMemory} disabled={loading} aria-label={t.clearMemory} className="text-[11px] text-gray-400 hover:text-white transition-colors disabled:opacity-50">
+                {t.clearMemory}
+              </button>
+              <button onClick={() => setOpen(false)} className="text-gray-400 hover:text-white transition-colors" aria-label={t.close}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M18 6L6 18M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
           </div>
 
           <div className="flex-1 overflow-y-auto px-4 py-4 space-y-4">

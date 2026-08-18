@@ -19,6 +19,8 @@ The site presents a procurement knowledge base and a sourcing assessment entry p
 - Current deployment/DNS edge: Cloudflare.
 - The project includes a Cloudflare build command through OpenNext.
 
+The main site is statically exported. The knowledge base is generated during the build, while the separate Cloudflare Worker provides the optional chat service.
+
 ## Tech stack
 
 - Next.js
@@ -49,6 +51,8 @@ For Cloudflare/OpenNext build:
 ```bash
 npm run cf-build
 ```
+
+The separate chat Worker is in `worker/`. For local Worker development, copy `worker/.dev.vars.example` to `worker/.dev.vars` and add the required secrets. Do not commit `.dev.vars`. For production, set the same values as Cloudflare Worker secrets (for example, `wrangler secret put DEEPSEEK_API_KEY` from `worker/`).
 
 ## Knowledge base maintenance
 
@@ -136,7 +140,7 @@ Recommended v1:
 - Existing documents or supplier information
 - Additional notes
 
-Until an email service, CRM, or database is intentionally configured, the form may generate a structured email to `contact@chinamotor.org`. Do not add server-side email sending without documented environment variables and deployment instructions.
+The static form generates a structured email to `contact@chinamotor.org`. Do not add server-side email sending unless the site is intentionally moved to a dynamic runtime and its deployment instructions are updated.
 
 ## Privacy notice
 

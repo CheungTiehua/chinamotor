@@ -6,7 +6,7 @@ import { useMemo, useState } from "react";
 type Locale = "en" | "zh";
 type FormKey = "company" | "country" | "email" | "category" | "application" | "stage" | "targetMarket" | "volume" | "concern" | "documents" | "notes";
 type FormState = Record<FormKey, string>;
-type SubmitStatus = "idle" | "success" | "fallback" | "error";
+type SubmitStatus = "idle" | "fallback";
 
 const fields: FormKey[] = ["company", "country", "email", "category", "application", "stage", "targetMarket", "volume", "concern", "documents", "notes"];
 const requiredFields: FormKey[] = ["company", "country", "email", "category", "application", "stage", "concern"];
@@ -33,12 +33,11 @@ const copy = {
     includeTitle: "What to include",
     nextTitle: "What happens next",
     sendTitle: "Send your request",
-    sendText: "Complete the fields below. If server-side email is configured, the form will submit directly. Otherwise it will prepare a structured email to contact@chinamotor.org.",
+    sendText: "Complete the fields below and your email client will open with a structured request addressed to contact@chinamotor.org.",
     requiredNote: "Required fields: company name, country or region, contact email, motor category, application, sourcing stage, and main concern.",
     submitLabel: "Submit assessment request",
     submittingLabel: "Submitting...",
-    successMessage: "Request submitted. We will review whether it fits the current scope.",
-    fallbackMessage: "Direct submission is not configured yet. Your email client will open with a structured request.",
+    fallbackMessage: "Your email client will open with a structured request.",
     missingRequired: "Please complete the required fields before submitting.",
     invalidEmail: "Please enter a valid contact email address.",
     emailFallback: "Or email us directly:",
@@ -93,12 +92,11 @@ const copy = {
     includeTitle: "需要包含什么",
     nextTitle: "接下来会发生什么",
     sendTitle: "发送你的请求",
-    sendText: "请填写下方字段。如果服务端邮件已配置，表单会直接提交；否则会生成一封结构化邮件发送至 contact@chinamotor.org。",
+    sendText: "请填写下方字段，系统会打开你的邮件客户端，并生成一封发送至 contact@chinamotor.org 的结构化请求。",
     requiredNote: "必填字段：公司名称、国家或地区、联系人邮箱、电机品类、应用场景、采购阶段和主要担忧。",
     submitLabel: "提交评估请求",
     submittingLabel: "正在提交...",
-    successMessage: "请求已提交。我们会先判断它是否符合当前审查范围。",
-    fallbackMessage: "直接提交功能尚未配置。系统将打开邮件客户端并生成结构化请求。",
+    fallbackMessage: "系统将打开邮件客户端并生成结构化请求。",
     missingRequired: "请先填写必填字段，再提交。",
     invalidEmail: "请输入有效的联系人邮箱。",
     emailFallback: "也可以直接发邮件：",
@@ -154,7 +152,6 @@ export default function RequestAssessmentPageContent({ locale = "en" }: { locale
   const [form, setForm] = useState<FormState>(initialFormState);
   const [showError, setShowError] = useState(false);
   const [showEmailError, setShowEmailError] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<SubmitStatus>("idle");
 
   const isComplete = requiredFields.every((field) => form[field].trim().length > 0);
@@ -171,32 +168,12 @@ export default function RequestAssessmentPageContent({ locale = "en" }: { locale
     if (submitStatus !== "idle") setSubmitStatus("idle");
   }
 
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!isComplete) return setShowError(true);
     if (!isValidEmail(form.email)) return setShowEmailError(true);
-    setIsSubmitting(true);
-    setSubmitStatus("idle");
-    try {
-      const response = await fetch("/api/assessment", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...form, locale }) });
-      if (response.ok) {
-        setSubmitStatus("success");
-        setForm(initialFormState);
-        return;
-      }
-      const data = await response.json().catch(() => null);
-      if (data?.fallback === "mailto") {
-        setSubmitStatus("fallback");
-        window.location.href = mailtoHref;
-        return;
-      }
-      setSubmitStatus("error");
-    } catch {
-      setSubmitStatus("fallback");
-      window.location.href = mailtoHref;
-    } finally {
-      setIsSubmitting(false);
-    }
+    setSubmitStatus("fallback");
+    window.location.href = mailtoHref;
   }
 
   const inputClass = "w-full rounded-lg border border-white/10 bg-white px-4 py-3 text-sm text-brand-dark outline-none focus:border-brand-accent";
@@ -226,10 +203,9 @@ export default function RequestAssessmentPageContent({ locale = "en" }: { locale
             <p className="md:col-span-2 text-xs text-gray-400">{t.privacyText} <Link href={t.privacyHref} className="text-brand-accent hover:underline">{t.privacyLinkLabel}</Link>.</p>
             {showError && <p className="md:col-span-2 text-sm text-red-200">{t.missingRequired}</p>}
             {showEmailError && <p className="md:col-span-2 text-sm text-red-200">{t.invalidEmail}</p>}
-            {submitStatus === "success" && <p className="md:col-span-2 text-sm text-green-200">{t.successMessage}</p>}
-            {(submitStatus === "fallback" || submitStatus === "error") && <p className="md:col-span-2 text-sm text-amber-100">{t.fallbackMessage}</p>}
+            {submitStatus === "fallback" && <p className="md:col-span-2 text-sm text-amber-100">{t.fallbackMessage}</p>}
             <div className="md:col-span-2 flex flex-col sm:flex-row items-start sm:items-center gap-4">
-              <button type="submit" disabled={isSubmitting} className="inline-flex bg-brand-accent text-white font-semibold px-8 py-3.5 rounded-lg hover:bg-brand-accent/90 transition-colors text-sm disabled:opacity-60 disabled:cursor-not-allowed">{isSubmitting ? t.submittingLabel : t.submitLabel}</button>
+              <button type="submit" className="inline-flex bg-brand-accent text-white font-semibold px-8 py-3.5 rounded-lg hover:bg-brand-accent/90 transition-colors text-sm">{t.submitLabel}</button>
               <p className="text-sm text-gray-400">{t.emailFallback} <a href="mailto:contact@chinamotor.org" className="text-brand-accent hover:underline">contact@chinamotor.org</a></p>
             </div>
           </form>
